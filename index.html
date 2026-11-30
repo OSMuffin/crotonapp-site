@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Croton — Early access</title>
+<meta name="description" content="Croton: one app that coaches you, logs everything you need, and connects you with real specialists. Join the early-access list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a gymnasium in marble at dusk — quiet, firm, brief.
+   IDEA: an inscription cut into stone, with the app glowing beside it.
+   PICTURE: the Agora screen on a phone: why bar, Milo's line, today's numbers.
+   COLOUR and TYPE: warm black, aged ivory, worn stone, bone for Milo; Cormorant + Inter.
+   LAYOUT: one inscription column and the phone; promise, specialists, footer as bands. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F5F2EC,#0C0B09);--surface:light-dark(#EDEAE3,#141210);
+ --ink:light-dark(#0C0B09,#EDE8DF);--muted:light-dark(#5F594F,#9A9386);
+ --line:light-dark(#D8D4CC,#2A2620);--bone:light-dark(#6B5F45,#C8BFAA);
+ --btn:light-dark(#0C0B09,#EDE8DF);--btnInk:light-dark(#F5F2EC,#0C0B09)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300}
+header.band{padding-block:22px;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.mark{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;letter-spacing:.3em}
+header nav a{font-size:14px;color:var(--muted);text-decoration:none;margin-left:20px}
+header nav a:hover{color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center}
+.why{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px;color:var(--bone);margin:0 0 18px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(40px,5.6vw,64px);line-height:1.05;margin:0 0 20px;text-wrap:balance}
+.lede{font-size:18px;max-width:34em;margin:0 0 28px}
+form{display:flex;flex-direction:column;gap:10px;max-width:460px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input,select{flex:1 1 220px;height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:300 16px Inter,system-ui,sans-serif}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+button{height:52px;padding:0 24px;border:0;border-radius:12px;background:var(--btn);color:var(--btnInk);font:400 15px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}
+.fine{font-size:13px;color:var(--muted);margin:4px 0 0}
+.msg{font-size:15px;min-height:1.4em;margin:2px 0 0;color:var(--bone)}
+.phone{justify-self:center;width:min(320px,100%);aspect-ratio:9/18.5;border-radius:44px;border:1px solid var(--line);background:#0C0B09;color:#EDE8DF;padding:22px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 80px -40px rgba(0,0,0,.6)}
+.phone .pw{text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:14px;opacity:.9;margin-top:12px}
+.phone .ttl{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;line-height:1}
+.phone .lab{font-size:9.5px;letter-spacing:.18em;color:#9A9386}
+.brief{display:flex;gap:9px;background:#141210;border:1px solid #2A2620;border-radius:12px;padding:12px;font-size:13px;line-height:1.45;color:#C8BFAA}
+.brief svg{flex:none;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{border:1px solid #2A2620;border-radius:10px;padding:9px 10px}
+.tile b{display:block;font:300 24px/1.1 'Cormorant Garamond',Georgia,serif}
+.tile span{font-size:10.5px;color:#9A9386}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);border-top:1px solid var(--line);padding-top:36px}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0 0 28px;text-wrap:balance}
+h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:26px;margin:0 0 8px}
+.three p{margin:0;color:var(--ink)}
+.not{margin:32px 0 0;color:var(--muted);font-size:15px;max-width:52em}
+.pros{background:var(--surface)}
+.pros .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.pros ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+footer.band{padding-block:28px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero .wrap,.pros .wrap{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.phone{width:min(290px,100%)}}
+@media(max-width:600px){header nav a{margin-left:14px}}
+@media(prefers-reduced-motion:no-preference){.brief{animation:rise .9s ease-out .3s both}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <span class="mark">CROTON</span>
+  <nav><a href="#promise">What it does</a><a href="#specialists">For specialists</a></nav>
+</div></header>
+
+<section class="band hero"><div class="wrap">
+  <div>
+    <p class="why">You are building a bridge. Every session is a stone.</p>
+    <h1>One coach. Everything logged. The right specialists.</h1>
+    <p class="lede">Croton brings your training, food, sleep and supplements into one app, guided by Milo, an AI coach who tells you what matters today in one line. Then it connects you with real coaches, dietitians and doctors who train and eat like you do.</p>
+    <form id="waitlist" data-kind="user" novalidate>
+      <div class="row">
+        <label class="sr" for="w-email">Email</label>
+        <input id="w-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
+        <button type="submit">Join early access</button>
+      </div>
+      <p class="msg" role="status" aria-live="polite"></p>
+      <p class="fine">iPhone first, launching 2027. We'll only email you about Croton.</p>
+    </form>
+  </div>
+  <div class="phone" role="img" aria-label="The Croton app's Agora screen: Milo suggests a lighter session after short sleep">
+    <div class="pw">They are watching. Be worth emulating.</div>
+    <div><div class="lab">MONDAY · DAY 18</div><div class="ttl">Agora</div></div>
+    <div class="brief">
+      <svg width="14" height="19" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg>
+      <span>Sleep was short. Today's session could benefit from a reduced load. Want me to adjust it?</span>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span>SLEEP</span><b>5:40</b></div>
+      <div class="tile"><span>RECOVERY</span><b>62</b></div>
+      <div class="tile"><span>PROTEIN</span><b>142 g</b></div>
+      <div class="tile"><span>TODAY</span><b>Hyrox</b></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="promise"><div class="wrap">
+  <h2>On day one, Croton does three things.</h2>
+  <div class="three">
+    <div><h3>Coaches you</h3><p>Milo reads your training, sleep, food and recovery, and says what matters today in one line. He suggests. You decide. Tap the rod to see his reasoning.</p></div>
+    <div><h3>Logs what you need</h3><p>Sessions, sets and PRs. Food and macros. Sleep and HRV from Apple Health. Weight, energy, symptoms and supplements. One app, no second tab.</p></div>
+    <div><h3>Connects you</h3><p>Strength and Hyrox coaches, physique dietitians and doctors matched to how you train and eat. You choose what they see, and you can take it back anytime.</p></div>
+  </div>
+  <p class="not">Not yet: Croton doesn't read bloodwork or diagnose. You can upload results and share them with your doctor. Milo is a coach, not a clinician.</p>
+</div></section>
+
+<section class="band pros" id="specialists"><div class="wrap">
+  <div>
+    <h2>For coaches, dietitians and doctors.</h2>
+    <ul>
+      <li>See your clients' training, food, sleep and supplements between sessions, with their consent.</li>
+      <li>Get matched with clients who share your philosophy.</li>
+      <li>Send recommendations; Milo helps clients follow through.</li>
+      <li>Gym-based? Your listing shows what membership a client needs.</li>
+    </ul>
+    <p class="fine" style="margin-top:16px">We're choosing a small group of founding specialists: free listing for six months in return for feedback.</p>
+  </div>
+  <form id="pros" data-kind="specialist" novalidate>
+    <label class="sr" for="p-name">Name</label>
+    <input id="p-name" name="name" autocomplete="name" placeholder="Your name" required>
+    <label class="sr" for="p-email">Email</label>
+    <input id="p-email" name="email" type="email" autocomplete="email" placeholder="Work email" required>
+    <label class="sr" for="p-role">What you do</label>
+    <select id="p-role" name="role" required>
+      <option value="">What you do</option>
+      <option>Strength coach</option><option>Hyrox or conditioning coach</option><option>Personal trainer</option>
+      <option>Dietitian or nutritionist</option><option>Doctor (MD or DO)</option><option>Chiropractor or physio</option><option>Other</option>
+    </select>
+    <button type="submit">Apply as a founding specialist</button>
+    <p class="msg" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Croton · Connect · Endure · Become</span>
+  <span>We never sell or share your email.</span>
+</div></footer>
+
+<script>
+{
+  // Paste the form service's endpoint here once it exists (e.g. https://formspree.io/f/xxxxxxx).
+  const ENDPOINT = 'https://formspree.io/f/xrpqwodv';
+  const valid = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  for (const form of document.querySelectorAll('form')) {
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const msg = form.querySelector('.msg');
+      const btn = form.querySelector('button');
+      const data = Object.fromEntries(new FormData(form));
+      data.kind = form.dataset.kind;
+      if (!valid(data.email || '')) { msg.textContent = 'Please enter a valid email.'; return; }
+      if (form.id === 'pros' && (!data.name || !data.role)) { msg.textContent = 'Please add your name and what you do.'; return; }
+      if (!ENDPOINT) { msg.textContent = 'Preview only: sign-ups switch on when the page goes live on crotonapp.com.'; return; }
+      btn.disabled = true; msg.textContent = 'Sending…';
+      try {
+        const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error();
+        form.reset();
+        msg.textContent = form.id === 'pros' ? "Thank you. We'll be in touch personally." : "You're on the list. We'll email you before launch.";
+      } catch (e) {
+        msg.textContent = 'That didn’t go through. Please try again in a moment.';
+      } finally { btn.disabled = false; }
+    });
+  }
+}
+</script>
+</body>
+</html>
