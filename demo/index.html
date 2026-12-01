@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Croton</title>
+<meta name="theme-color" content="#0C0B09">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Croton">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0C0B09;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center}
+#frame{width:390px;height:844px;transform-origin:top center;position:relative}
+#banner{position:fixed;left:0;right:0;bottom:0;width:100%;border:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#141210;border-top:1px solid #2A2620;color:#C8BFAA;font:300 13px Inter,sans-serif;text-align:center;display:none}
+button,a,input,select{font-family:Inter,sans-serif}
+/* Main */
+
+
+a{color:#EDE8DF}a:hover{color:#C8BFAA}
+input::placeholder{color:#8E877B}
+
+/* Agora */
+
+
+a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
+
+/* Train */
+
+
+a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
+
+
+/* Program */
+
+
+a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
+
+
+/* Records */
+
+
+a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
+
+
+/* Fuel */
+
+
+a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
+
+
+/* Vitals */
+
+
+a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
+.pulse{animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none;opacity:.35}}
+
+/* Stash */
+
+
+a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
+
+
+/* StashOptions */
+
+
+a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
+
+
+/* Team */
+
+
+a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
+
+
+/* Consent */
+
+
+a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
+
+
+/* Revoke */
+
+
+a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
+
+
+/* Settings */
+
+
+a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
+
+
+</style>
+</head>
+<body>
+<div id="stage"><div id="frame"></div></div>
+<button id="banner" type="button">Prototype with sample data. To install: tap Share, then Add to Home Screen. <u>Hide</u></button>
+<template data-screen="Main">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300;display:flex;flex-direction:column;padding:72px 28px 40px">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+    <div style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:44px;letter-spacing:10px;padding-left:10px">CROTON</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#C8BFAA;letter-spacing:1px">Connect · Endure · Become</div>
+  </div>
+
+  <div style="margin-top:56px;display:flex;gap:10px;align-items:flex-start">
+    <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" role="img" aria-label="Milo" style="flex:none;margin-top:2px"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg>
+    <p style="margin:0;font-size:15px;line-height:1.55;color:#EDE8DF">I'm Milo. Before any numbers, one question. Not a goal — a reason. Who or what are you doing this for?</p>
+  </div>
+
+  <label for="why" style="margin-top:36px;font-size:11px;letter-spacing:2px;color:#8E877B">YOUR WHY</label>
+  <input id="why" value="{{why}}" onInput="{{setWhy}}" placeholder="A name, a moment, a face" style="margin-top:10px;background:#141210;border:1px solid #2A2620;border-radius:10px;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300;font-size:16px;padding:16px;outline:none">
+
+  <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+      <button type="button" onClick="{{c.pick}}" style="background:transparent;border:1px solid #2A2620;border-radius:999px;color:#C8BFAA;font-family:Inter,sans-serif;font-weight:300;font-size:13px;padding:10px 14px;min-height:44px;cursor:pointer">{{c.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:40px;font-size:11px;letter-spacing:2px;color:#8E877B">HOW IT WILL APPEAR, EVERY DAY</div>
+  <div style="margin-top:12px;border-top:1px solid #2A2620;border-bottom:1px solid #2A2620;padding:18px 4px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.35;color:#EDE8DF">{{preview}}</div>
+
+  <div style="flex:1"></div>
+  <a href="Agora.dc.html" style="display:flex;align-items:center;justify-content:center;height:56px;border-radius:12px;background:#EDE8DF;color:#0C0B09;text-decoration:none;font-size:15px;font-weight:400;letter-spacing:1px">Begin</a>
+  <p style="margin:14px 0 0;text-align:center;font-size:12px;color:#8E877B">Milo updates your why as he learns you. You can change it anytime.</p>
+</div>
+</template>
+<script type="text/plain" data-logic="Main">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { why: '' }; }
+  renderVals() {
+    const why = this.state.why || '';
+    const opts = ['My daughter', 'Being here at 80', 'My team', 'Proving it to myself'];
+    const lines = {
+      'My daughter': 'She is watching without knowing it. Be worth emulating.',
+      'Being here at 80': 'You are building a bridge. Every session is a stone.',
+      'My team': 'He who smiles through pain for those who depend on him — that is power.',
+      'Proving it to myself': 'The man who masters himself has no greater enemy left to face.'
+    };
+    const preview = lines[why] || (why ? 'For ' + why + '. Every session is a stone.' : 'They are watching without knowing it. Be worth emulating.');
+    return {
+      why,
+      preview,
+      setWhy: (e) => this.setState({ why: e.target.value }),
+      chips: opts.map((o) => ({ label: o, pick: () => this.setState({ why: o }) }))
+    };
+  }
+}
+</script>
+<template data-screen="Agora">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300">
+  <div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#EDE8DF;opacity:.9">She is watching without knowing it. Be worth emulating.</div>
+
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">MONDAY · DAY 18</div>
+        <h1 style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px">Agora</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+      <a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E877B" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M3.7 14.3l1.5-1.5M12.8 5.2l1.5-1.5"/></svg></a>
+      <button type="button" onClick="{{openWhy}}" aria-label="Talk to Milo" style="width:44px;height:44px;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg>
+      </button>
+      </div>
+    </div>
+
+    <div style="background:#141210;border:1px solid #2A2620;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <button type="button" onClick="{{openWhy}}" aria-label="Why Milo said this" style="flex:none;background:none;border:0;padding:0;cursor:pointer;margin-top:2px">
+          <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg>
+        </button>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:#C8BFAA">{{briefing}}</p>
+      </div>
+      <sc-if value="{{pending}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:10px">
+          <button type="button" onClick="{{accept}}" style="flex:1;height:44px;border-radius:10px;border:0;background:#EDE8DF;color:#0C0B09;font-family:Inter,sans-serif;font-size:14px;cursor:pointer">Adjust to 70%</button>
+          <button type="button" onClick="{{decline}}" style="flex:1;height:44px;border-radius:10px;border:1px solid #2A2620;background:transparent;color:#EDE8DF;font-family:Inter,sans-serif;font-size:14px;cursor:pointer">Keep the plan</button>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <div style="border:1px solid #2A2620;border-radius:12px;padding:14px"><div style="font-size:11px;letter-spacing:2px;color:#8E877B">SLEEP</div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.1">5:40</div><div style="font-size:12px;color:#8E877B">avg 7:30 · ↓</div></div>
+      <div style="border:1px solid #2A2620;border-radius:12px;padding:14px"><div style="font-size:11px;letter-spacing:2px;color:#8E877B">RECOVERY</div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.1">62</div><div style="font-size:12px;color:#8E877B">HRV 48 ms · ↓14%</div></div>
+      <div style="border:1px solid #2A2620;border-radius:12px;padding:14px"><div style="font-size:11px;letter-spacing:2px;color:#8E877B">NUTRITION</div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.1">1,840</div><div style="font-size:12px;color:#8E877B">of 2,700 kcal</div></div>
+      <div style="border:1px solid #2A2620;border-radius:12px;padding:14px"><div style="font-size:11px;letter-spacing:2px;color:#8E877B">TRAINING</div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.1">{{load}}</div><div style="font-size:12px;color:#8E877B">Hyrox sim · 5:30 pm</div></div>
+    </div>
+
+    <div>
+      <div style="font-size:11px;letter-spacing:2px;color:#8E877B;margin-bottom:6px">TODAY</div>
+      <div style="display:flex;flex-direction:column">
+        <div style="display:flex;gap:14px;align-items:center;height:36px;border-bottom:1px solid #2A2620"><span style="width:52px;font-size:13px;color:#8E877B">7:00</span><span style="width:6px;height:6px;border-radius:3px;background:#C8BFAA"></span><span style="font-size:14px">Creatine · 5 g</span></div>
+        <div style="display:flex;gap:14px;align-items:center;height:36px;border-bottom:1px solid #2A2620"><span style="width:52px;font-size:13px;color:#8E877B">12:30</span><span style="width:6px;height:6px;border-radius:3px;background:#EDE8DF"></span><span style="font-size:14px">Check-in · Coach Marcus</span></div>
+        <div style="display:flex;gap:14px;align-items:center;height:36px;border-bottom:1px solid #2A2620"><span style="width:52px;font-size:13px;color:#8E877B">17:30</span><span style="width:6px;height:6px;border-radius:3px;background:#EDE8DF"></span><span style="font-size:14px">Hyrox simulation</span></div>
+        <div style="display:flex;gap:14px;align-items:center;height:36px"><span style="width:52px;font-size:13px;color:#8E877B">21:30</span><span style="width:6px;height:6px;border-radius:3px;background:#C8BFAA"></span><span style="font-size:14px">Magnesium glycinate</span></div>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{showWhy}}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:20;background:rgba(12,11,9,.72)">
+      <div style="position:absolute;left:0;right:0;bottom:0;background:#141210;border-top:1px solid #2A2620;border-radius:20px 20px 0 0;padding:20px 24px 34px;display:flex;flex-direction:column;gap:14px">
+        <div style="align-self:center;width:36px;height:4px;border-radius:2px;background:#2A2620"></div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:24px">Milo's reasoning</span>
+        </div>
+        <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5;color:#EDE8DF">
+          <li>Sleep was 5 h 40 m. Your 30-day average is 7 h 30 m.</li>
+          <li>HRV is 48 ms, 14% under your 7-day baseline.</li>
+          <li>Today is a Hyrox simulation planned at 85% effort.</li>
+          <li>Short sleep with lower HRV could make hard intervals feel heavier and recover slower.</li>
+          <li>Suggestion: same session at 70%. Nothing changes unless you say so.</li>
+        </ul>
+        <div style="font-size:12px;color:#8E877B">Logged to your Explanation Vault · Sources: Apple Health, your training plan</div>
+        <button type="button" onClick="{{closeWhy}}" style="height:48px;border-radius:12px;border:1px solid #2A2620;background:transparent;color:#EDE8DF;font-family:Inter,sans-serif;font-size:14px;cursor:pointer">Close</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#141210;border-top:1px solid #2A2620;display:flex;justify-content:space-around;padding-top:10px;box-sizing:border-box">
+    <a href="Agora.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px;color:#EDE8DF"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8L11 3l9 5M4 8v10M9 8v10M13 8v10M18 8v10M2 19h18"/></svg>AGORA</a>
+    <a href="Train.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8v6M6 6v10M16 6v10M19 8v6M6 11h10"/></svg>TRAIN</a>
+    <a href="Fuel.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11h16a8 8 0 0 1-16 0zM8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg>FUEL</a>
+    <a href="Vitals.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h6"/></svg>VITALS</a>
+    <a href="Stash.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="2" width="8" height="18" rx="4"/><path d="M7 11h8"/></svg>STASH</a>
+    <a href="Team.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="15" cy="9" r="2.5"/><path d="M2 19c0-4 3-6 6-6s6 2 6 6M14 14c3 0 6 1 6 5"/></svg>TEAM</a>
+  </nav>
+</div>
+</template>
+<script type="text/plain" data-logic="Agora">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { showWhy: false, choice: null }; }
+  renderVals() {
+    const c = this.state.choice;
+    const briefing = c === 'yes' ? 'Done. Same session, 70% effort. Tomorrow we go again.'
+      : c === 'no' ? 'Your call. Full effort it is. Fuel well before 5:30.'
+      : 'Sleep was short. Today’s session could benefit from a reduced load — want me to adjust it?';
+    return {
+      briefing,
+      pending: !c,
+      load: c === 'yes' ? '70%' : '85%',
+      showWhy: this.state.showWhy,
+      openWhy: () => this.setState({ showWhy: true }),
+      closeWhy: () => this.setState({ showWhy: false }),
+      accept: () => this.setState({ choice: 'yes' }),
+      decline: () => this.setState({ choice: 'no' })
+    };
+  }
+}
+</script>
+<template data-screen="Train">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300">
+  <div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#EDE8DF;opacity:.9">You are building a bridge. Every session is a stone.</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">SESSION · MONDAY</div>
+        <h1 style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px">Train</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+      <a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E877B" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M3.7 14.3l1.5-1.5M12.8 5.2l1.5-1.5"/></svg></a>
+      <a href="Agora.dc.html" aria-label="Talk to Milo" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></a>
+      </div>
+    </div>
+
+    <nav aria-label="Train sections" style="display:flex;gap:6px;background:#141210;border:1px solid #2A2620;border-radius:10px;padding:4px"><a href="Train.dc.html" style="flex:1;height:36px;border-radius:7px;background:#2A2620;color:#EDE8DF;font-size:13px;display:flex;align-items:center;justify-content:center">Session</a><a href="Program.dc.html" style="flex:1;height:36px;border-radius:7px;background:transparent;color:#8E877B;font-size:13px;display:flex;align-items:center;justify-content:center">Program</a><a href="Records.dc.html" style="flex:1;height:36px;border-radius:7px;background:transparent;color:#8E877B;font-size:13px;display:flex;align-items:center;justify-content:center">Records</a></nav>
+    <div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="14" height="19" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></span><p style="margin:0;font-size:14px;line-height:1.5;color:#C8BFAA">Adjusted to 70% — you chose it this morning. Squat stays; the sled gets lighter.</p></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:24px">Strength + Hyrox sim</div>
+      <div style="font-size:12px;color:#8E877B">{{doneCount}} of 14 sets</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ex}}" as="e" hint-placeholder-count="4">
+        <div style="border:1px solid #2A2620;border-radius:12px;padding:12px 12px 12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+            <span style="font-size:14px">{{e.name}}</span>
+            <span style="font-size:11.5px;color:#8E877B;white-space:nowrap">{{e.target}}</span>
+          </div>
+          <div style="display:flex;gap:6px;flex:none">
+            <sc-for list="{{e.sets}}" as="s" hint-placeholder-count="4">
+              <button type="button" onClick="{{s.toggle}}" aria-label="{{s.aria}}" style="{{s.style}}">{{s.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2A2620;padding-top:12px">
+      <div><div style="font-size:11px;letter-spacing:2px;color:#8E877B">BACK SQUAT PR</div><div style="font-family:'Cormorant Garamond',serif;font-size:26px">140 kg <span style="font-family:Inter,sans-serif;font-size:12px;color:#8E877B">Oct 14</span></div></div>
+      <button type="button" style="height:48px;padding:0 22px;border-radius:12px;border:0;background:#EDE8DF;color:#0C0B09;font-family:Inter,sans-serif;font-size:14px">Begin session</button>
+    </div>
+
+  </div>
+
+  <nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#141210;border-top:1px solid #2A2620;display:flex;justify-content:space-around;padding-top:10px;box-sizing:border-box"><a href="Agora.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8L11 3l9 5M4 8v10M9 8v10M13 8v10M18 8v10M2 19h18"/></svg>AGORA</a><a href="Train.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px;color:#EDE8DF"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8v6M6 6v10M16 6v10M19 8v6M6 11h10"/></svg>TRAIN</a><a href="Fuel.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11h16a8 8 0 0 1-16 0zM8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg>FUEL</a><a href="Vitals.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h6"/></svg>VITALS</a><a href="Stash.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="2" width="8" height="18" rx="4"/><path d="M7 11h8"/></svg>STASH</a><a href="Team.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="15" cy="9" r="2.5"/><path d="M2 19c0-4 3-6 6-6s6 2 6 6M14 14c3 0 6 1 6 5"/></svg>TEAM</a></nav>
+</div>
+</template>
+<script type="text/plain" data-logic="Train">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { done: {} }; }
+  renderVals() {
+    const plan = [
+      { id: 'sq', name: 'Back squat', target: '4 × 5 · 120 kg', n: 4 },
+      { id: 'sl', name: 'Sled push', target: '4 × 12.5 m · 70%', n: 4 },
+      { id: 'sk', name: 'SkiErg', target: '3 × 500 m', n: 3 },
+      { id: 'wb', name: 'Wall balls', target: '3 × 25 · 6 kg', n: 3 }
+    ];
+    const done = this.state.done;
+    let doneCount = 0;
+    const ex = plan.map((p) => ({
+      name: p.name, target: p.target,
+      sets: Array.from({ length: p.n }, (_, i) => {
+        const key = p.id + i, on = !!done[key];
+        if (on) doneCount++;
+        return {
+          label: on ? '✓' : String(i + 1),
+          aria: p.name + ' set ' + (i + 1) + (on ? ' done' : ''),
+          style: 'width:44px;height:44px;border-radius:22px;flex:none;font-family:Inter,sans-serif;font-size:13px;cursor:pointer;' +
+            (on ? 'background:#C8BFAA;color:#0C0B09;border:1px solid #C8BFAA' : 'background:transparent;color:#EDE8DF;border:1px solid #2A2620'),
+          toggle: () => this.setState({ done: Object.assign({}, done, { [key]: !on }) })
+        };
+      })
+    }));
+    return { ex, doneCount };
+  }
+}
+</script>
+<template data-screen="Program">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300">
+  <div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#EDE8DF;opacity:.9">You are building a bridge. Every session is a stone.</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">PROGRAM</div>
+        <h1 style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px">Train</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+      <a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E877B" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M3.7 14.3l1.5-1.5M12.8 5.2l1.5-1.5"/></svg></a>
+      <a href="Agora.dc.html" aria-label="Talk to Milo" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></a>
+      </div>
+    </div>
+
+    <nav aria-label="Train sections" style="display:flex;gap:6px;background:#141210;border:1px solid #2A2620;border-radius:10px;padding:4px"><a href="Train.dc.html" style="flex:1;height:36px;border-radius:7px;background:transparent;color:#8E877B;font-size:13px;display:flex;align-items:center;justify-content:center">Session</a><a href="Program.dc.html" style="flex:1;height:36px;border-radius:7px;background:#2A2620;color:#EDE8DF;font-size:13px;display:flex;align-items:center;justify-content:center">Program</a><a href="Records.dc.html" style="flex:1;height:36px;border-radius:7px;background:transparent;color:#8E877B;font-size:13px;display:flex;align-items:center;justify-content:center">Records</a></nav>
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:24px">Strength + Hyrox block</div>
+      <div style="font-size:12px;color:#8E877B">Week 3 of 12</div>
+    </div>
+    <div style="height:4px;border-radius:2px;background:#2A2620"><div style="width:25%;height:4px;border-radius:2px;background:#EDE8DF"></div></div>
+    <div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="14" height="19" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></span><p style="margin:0;font-size:13px;line-height:1.5;color:#C8BFAA">Built from your goal: sub-90 Hyrox by March, squat 150. You approved it Nov 30. I only change it with your OK.</p></div>
+    <div><div style="display:flex;align-items:center;gap:14px;min-height:44px;border-bottom:1px solid #2A2620"><span style="width:34px;font-size:11px;letter-spacing:1.5px;color:#8E877B">MON</span><div style="flex:1;display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:14px">Strength A</span><span style="font-size:12px;color:#8E877B">Squat · bench · rows</span></div><span style="font-size:12px;color:#8E877B">Done</span></div><div style="display:flex;align-items:center;gap:14px;min-height:44px;border-bottom:1px solid #2A2620"><span style="width:34px;font-size:11px;letter-spacing:1.5px;color:#8E877B">TUE</span><div style="flex:1;display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:14px">Hyrox sim</span><span style="font-size:12px;color:#8E877B">Sled · SkiErg · wall balls</span></div><span style="font-size:12px;color:#C8BFAA">Today</span></div><div style="display:flex;align-items:center;gap:14px;min-height:44px;border-bottom:1px solid #2A2620"><span style="width:34px;font-size:11px;letter-spacing:1.5px;color:#8E877B">WED</span><div style="flex:1;display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:14px">Zone 2</span><span style="font-size:12px;color:#8E877B">40 min easy run</span></div><span style="font-size:12px;color:#8E877B"></span></div><div style="display:flex;align-items:center;gap:14px;min-height:44px;border-bottom:1px solid #2A2620"><span style="width:34px;font-size:11px;letter-spacing:1.5px;color:#8E877B">THU</span><div style="flex:1;display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:14px">Strength B</span><span style="font-size:12px;color:#8E877B">Deadlift · press · pull-ups</span></div><span style="font-size:12px;color:#8E877B"></span></div><div style="display:flex;align-items:center;gap:14px;min-height:44px;border-bottom:1px solid #2A2620"><span style="width:34px;font-size:11px;letter-spacing:1.5px;color:#8E877B">FRI</span><div style="flex:1;display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:14px">Rest</span><span style="font-size:12px;color:#8E877B">Walk, mobility</span></div><span style="font-size:12px;color:#8E877B"></span></div><div style="display:flex;align-items:center;gap:14px;min-height:44px;border-bottom:1px solid #2A2620"><span style="width:34px;font-size:11px;letter-spacing:1.5px;color:#8E877B">SAT</span><div style="flex:1;display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:14px">Long conditioning</span><span style="font-size:12px;color:#8E877B">8 km + stations</span></div><span style="font-size:12px;color:#8E877B"></span></div><div style="display:flex;align-items:center;gap:14px;min-height:44px;border-bottom:1px solid #2A2620"><span style="width:34px;font-size:11px;letter-spacing:1.5px;color:#8E877B">SUN</span><div style="flex:1;display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:14px">Rest</span><span style="font-size:12px;color:#8E877B"></span></div><span style="font-size:12px;color:#8E877B"></span></div></div>
+    <button type="button" style="height:48px;border-radius:12px;border:1px solid #2A2620;background:transparent;color:#EDE8DF;font-family:Inter,sans-serif;font-size:14px">Change the plan with Milo</button>
+
+  </div>
+
+  <nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#141210;border-top:1px solid #2A2620;display:flex;justify-content:space-around;padding-top:10px;box-sizing:border-box"><a href="Agora.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8L11 3l9 5M4 8v10M9 8v10M13 8v10M18 8v10M2 19h18"/></svg>AGORA</a><a href="Train.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px;color:#EDE8DF"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8v6M6 6v10M16 6v10M19 8v6M6 11h10"/></svg>TRAIN</a><a href="Fuel.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11h16a8 8 0 0 1-16 0zM8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg>FUEL</a><a href="Vitals.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h6"/></svg>VITALS</a><a href="Stash.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="2" width="8" height="18" rx="4"/><path d="M7 11h8"/></svg>STASH</a><a href="Team.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="15" cy="9" r="2.5"/><path d="M2 19c0-4 3-6 6-6s6 2 6 6M14 14c3 0 6 1 6 5"/></svg>TEAM</a></nav>
+</div>
+</template>
+<script type="text/plain" data-logic="Program">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<template data-screen="Records">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300">
+  <div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#EDE8DF;opacity:.9">You are building a bridge. Every session is a stone.</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">PERSONAL RECORDS</div>
+        <h1 style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px">Train</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+      <a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E877B" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M3.7 14.3l1.5-1.5M12.8 5.2l1.5-1.5"/></svg></a>
+      <a href="Agora.dc.html" aria-label="Talk to Milo" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></a>
+      </div>
+    </div>
+
+    <nav aria-label="Train sections" style="display:flex;gap:6px;background:#141210;border:1px solid #2A2620;border-radius:10px;padding:4px"><a href="Train.dc.html" style="flex:1;height:36px;border-radius:7px;background:transparent;color:#8E877B;font-size:13px;display:flex;align-items:center;justify-content:center">Session</a><a href="Program.dc.html" style="flex:1;height:36px;border-radius:7px;background:transparent;color:#8E877B;font-size:13px;display:flex;align-items:center;justify-content:center">Program</a><a href="Records.dc.html" style="flex:1;height:36px;border-radius:7px;background:#2A2620;color:#EDE8DF;font-size:13px;display:flex;align-items:center;justify-content:center">Records</a></nav>
+    <div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="14" height="19" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></span><p style="margin:0;font-size:13px;line-height:1.5;color:#C8BFAA">Squat is up 10 kg in eight weeks. The Hyrox sim is 80 seconds from your goal.</p></div>
+    <div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">Back squat</span><span style="font-size:12px;color:#8E877B">Oct 14 · +10 kg this block</span></div><span style="font-family:'Cormorant Garamond',serif;font-size:28px;white-space:nowrap">140 kg</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">Deadlift</span><span style="font-size:12px;color:#8E877B">Sep 30</span></div><span style="font-family:'Cormorant Garamond',serif;font-size:28px;white-space:nowrap">180 kg</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">Bench press</span><span style="font-size:12px;color:#8E877B">Nov 4</span></div><span style="font-family:'Cormorant Garamond',serif;font-size:28px;white-space:nowrap">100 kg</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">SkiErg 1,000 m</span><span style="font-size:12px;color:#8E877B">Nov 18 · −6 s</span></div><span style="font-family:'Cormorant Garamond',serif;font-size:28px;white-space:nowrap">3:42</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">Hyrox simulation</span><span style="font-size:12px;color:#8E877B">Nov 9 · goal 1:30:00</span></div><span style="font-family:'Cormorant Garamond',serif;font-size:28px;white-space:nowrap">1:31:20</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">5 km run</span><span style="font-size:12px;color:#8E877B">Oct 26</span></div><span style="font-family:'Cormorant Garamond',serif;font-size:28px;white-space:nowrap">21:15</span></div></div>
+    <div style="font-size:12px;color:#8E877B">Sample data · tap any record to see its history</div>
+
+  </div>
+
+  <nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#141210;border-top:1px solid #2A2620;display:flex;justify-content:space-around;padding-top:10px;box-sizing:border-box"><a href="Agora.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8L11 3l9 5M4 8v10M9 8v10M13 8v10M18 8v10M2 19h18"/></svg>AGORA</a><a href="Train.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px;color:#EDE8DF"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8v6M6 6v10M16 6v10M19 8v6M6 11h10"/></svg>TRAIN</a><a href="Fuel.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11h16a8 8 0 0 1-16 0zM8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg>FUEL</a><a href="Vitals.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h6"/></svg>VITALS</a><a href="Stash.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="2" width="8" height="18" rx="4"/><path d="M7 11h8"/></svg>STASH</a><a href="Team.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="15" cy="9" r="2.5"/><path d="M2 19c0-4 3-6 6-6s6 2 6 6M14 14c3 0 6 1 6 5"/></svg>TEAM</a></nav>
+</div>
+</template>
+<script type="text/plain" data-logic="Records">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<template data-screen="Fuel">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300">
+  <div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#EDE8DF;opacity:.9">They are watching without knowing it. Be worth emulating.</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">TODAY · TRAINING DAY</div>
+        <h1 style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px">Fuel</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+      <a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E877B" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M3.7 14.3l1.5-1.5M12.8 5.2l1.5-1.5"/></svg></a>
+      <a href="Agora.dc.html" aria-label="Talk to Milo" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></a>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:flex-end;gap:16px">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">CALORIES</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:52px;line-height:1">1,840</div>
+        <div style="font-size:12px;color:#8E877B">of 2,700 · 860 left</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;padding-bottom:4px">
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:#8E877B;letter-spacing:1px">PROTEIN</span><span>142 <span style="color:#8E877B">/ 200 g</span></span></div><div style="height:4px;border-radius:2px;background:#2A2620"><div style="width:71%;height:4px;border-radius:2px;background:#EDE8DF"></div></div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:#8E877B;letter-spacing:1px">CARBS</span><span>180 <span style="color:#8E877B">/ 300 g</span></span></div><div style="height:4px;border-radius:2px;background:#2A2620"><div style="width:60%;height:4px;border-radius:2px;background:#EDE8DF"></div></div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:#8E877B;letter-spacing:1px">FAT</span><span>58 <span style="color:#8E877B">/ 80 g</span></span></div><div style="height:4px;border-radius:2px;background:#2A2620"><div style="width:72%;height:4px;border-radius:2px;background:#EDE8DF"></div></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="14" height="19" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></span><p style="margin:0;font-size:14px;line-height:1.5;color:#C8BFAA">Protein is 58 g short with dinner left. A 250 g sirloin could close most of it.</p></div>
+    <div style="display:flex;gap:8px">
+      <button type="button" style="flex:1;height:48px;border-radius:12px;border:0;background:#EDE8DF;color:#0C0B09;font-family:Inter,sans-serif;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 5V2h3M13 2h3v3M16 13v3h-3M5 16H2v-3M5 6v6M8 6v6M11 6v6M13 6v6"/></svg>Scan barcode</button>
+      <button type="button" style="flex:1;height:48px;border-radius:12px;border:1px solid #2A2620;background:transparent;color:#EDE8DF;font-family:Inter,sans-serif;font-size:14px">Search food</button>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid #2A2620;gap:12px"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:11px;letter-spacing:2px;color:#8E877B">BREAKFAST</span><span style="font-size:14px;color:#EDE8DF">Greek yogurt, oats, blueberries</span></div><span style="font-size:13px;color:#8E877B">520 kcal</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid #2A2620;gap:12px"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:11px;letter-spacing:2px;color:#8E877B">LUNCH</span><span style="font-size:14px;color:#EDE8DF">Chicken, rice, peppers</span></div><span style="font-size:13px;color:#8E877B">780 kcal</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid #2A2620;gap:12px"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:11px;letter-spacing:2px;color:#8E877B">SNACK</span><span style="font-size:14px;color:#EDE8DF">Whey isolate, banana</span></div><span style="font-size:13px;color:#8E877B">320 kcal</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid #2A2620;gap:12px"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:11px;letter-spacing:2px;color:#8E877B">PRE-SESSION</span><span style="font-size:14px;color:#EDE8DF">Rice cakes, honey</span></div><span style="font-size:13px;color:#8E877B">220 kcal</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid #2A2620;gap:12px"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:11px;letter-spacing:2px;color:#8E877B">DINNER</span><span style="font-size:14px;color:#8E877B">Not logged yet</span></div><a href="Fuel.dc.html" style="font-size:13px;color:#C8BFAA">+ Log</a></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8E877B">
+      <span>This week: protein target hit 4 of 7 days</span>
+      <span>Photo logging · v1.1</span>
+    </div>
+
+  </div>
+
+  <nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#141210;border-top:1px solid #2A2620;display:flex;justify-content:space-around;padding-top:10px;box-sizing:border-box"><a href="Agora.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8L11 3l9 5M4 8v10M9 8v10M13 8v10M18 8v10M2 19h18"/></svg>AGORA</a><a href="Train.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8v6M6 6v10M16 6v10M19 8v6M6 11h10"/></svg>TRAIN</a><a href="Fuel.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px;color:#EDE8DF"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11h16a8 8 0 0 1-16 0zM8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg>FUEL</a><a href="Vitals.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h6"/></svg>VITALS</a><a href="Stash.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="2" width="8" height="18" rx="4"/><path d="M7 11h8"/></svg>STASH</a><a href="Team.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="15" cy="9" r="2.5"/><path d="M2 19c0-4 3-6 6-6s6 2 6 6M14 14c3 0 6 1 6 5"/></svg>TEAM</a></nav>
+</div>
+</template>
+<script type="text/plain" data-logic="Fuel">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<template data-screen="Vitals">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300">
+  <div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#EDE8DF;opacity:.9">The man who masters himself has no greater enemy left to face.</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">RECOVERY · BODY · BLOOD</div>
+        <h1 style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px">Vitals</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+      <a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E877B" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M3.7 14.3l1.5-1.5M12.8 5.2l1.5-1.5"/></svg></a>
+      <a href="Agora.dc.html" aria-label="Talk to Milo" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></a>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+      <div style="border:1px solid #2A2620;border-radius:12px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:10px;letter-spacing:1.5px;color:#8E877B">SLEEP</span><span style="font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.1">5:40</span><span style="font-size:11px;color:#8E877B">↓ 1:50</span></div>
+      <div style="border:1px solid #2A2620;border-radius:12px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:10px;letter-spacing:1.5px;color:#8E877B">HRV</span><span style="font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.1">48</span><span style="font-size:11px;color:#8E877B">ms · ↓14%</span></div>
+      <div style="border:1px solid #2A2620;border-radius:12px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:10px;letter-spacing:1.5px;color:#8E877B">READY</span><span style="font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.1">62</span><span style="font-size:11px;color:#8E877B">of 100</span></div>
+      <div style="border:1px solid #2A2620;border-radius:12px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:10px;letter-spacing:1.5px;color:#8E877B">WEIGHT</span><span style="font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.1">82.4</span><span style="font-size:11px;color:#8E877B">kg · 4-wk ↓0.6</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:11px;letter-spacing:2px;color:#8E877B">HOW'S YOUR ENERGY TODAY?</div>
+      <div style="display:flex;gap:6px">
+        <sc-for list="{{moods}}" as="m" hint-placeholder-count="5">
+          <button type="button" onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between"><div style="font-size:11px;letter-spacing:2px;color:#8E877B">BODY MAP · LOG A SYMPTOM</div><span style="font-size:11px;color:#8E877B">v1 candidate</span></div>
+      <div style="display:flex;gap:14px;border:1px solid #2A2620;border-radius:14px;padding:12px">
+        <svg width="112" height="224" viewBox="0 0 120 240" fill="none" stroke="#7A7468" stroke-width="1.2" role="img" aria-label="Body map, {{regionName}} selected" style="flex:none">
+          <circle cx="60" cy="20" r="13"/>
+          <path d="M53 33v6M67 33v6M38 42h44c4 0 7 3 7 7l-3 58H35l-3-58c0-4 3-7 6-7zM35 107l4 25h42l4-25"/>
+          <path d="M32 46l-12 46-4 38M88 46l12 46 4 38"/>
+          <path d="M41 132l-3 58 -2 44h12l4-44 8-48M79 132l3 58 2 44H72l-4-44-8-48"/>
+          <circle class="pulse" cx="{{dotX}}" cy="{{dotY}}" r="9" fill="#C8BFAA" stroke="none"/>
+          <circle cx="{{dotX}}" cy="{{dotY}}" r="4" fill="#C8BFAA" stroke="none"/>
+        </svg>
+        <div style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0">
+          <sc-for list="{{regions}}" as="r" hint-placeholder-count="4">
+            <button type="button" onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button>
+          </sc-for>
+          <div style="font-size:11px;color:#8E877B;letter-spacing:1px;margin-top:2px">SEVERITY</div>
+          <div style="display:flex;gap:4px">
+            <sc-for list="{{sev}}" as="v" hint-placeholder-count="5">
+              <button type="button" onClick="{{v.pick}}" aria-label="Severity {{v.label}}" style="{{v.style}}">{{v.label}}</button>
+            </sc-for>
+          </div>
+          <button type="button" onClick="{{log}}" style="margin-top:4px;height:44px;border-radius:10px;border:0;background:#EDE8DF;color:#0C0B09;font-family:Inter,sans-serif;font-size:13px;cursor:pointer">{{logLabel}}</button>
+        </div>
+      </div>
+      <sc-if value="{{logged}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="14" height="19" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></span><p style="margin:0;font-size:13px;line-height:1.5;color:#C8BFAA">Logged: {{regionName}}, {{sevVal}}/5. Coach Marcus can see it. Want today’s squat swapped?</p></div>
+      </sc-if>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2A2620;padding-top:12px;gap:12px">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:14px">Blood panel · Nov 12</span>
+        <span style="font-size:12px;color:#8E877B">14 markers · 2 flagged · shared with Dr. Patel</span>
+      </div>
+      <button type="button" style="height:44px;padding:0 14px;border-radius:10px;border:1px solid #2A2620;background:transparent;color:#EDE8DF;font-family:Inter,sans-serif;font-size:13px">Upload</button>
+    </div>
+
+  </div>
+
+  <nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#141210;border-top:1px solid #2A2620;display:flex;justify-content:space-around;padding-top:10px;box-sizing:border-box"><a href="Agora.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8L11 3l9 5M4 8v10M9 8v10M13 8v10M18 8v10M2 19h18"/></svg>AGORA</a><a href="Train.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8v6M6 6v10M16 6v10M19 8v6M6 11h10"/></svg>TRAIN</a><a href="Fuel.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11h16a8 8 0 0 1-16 0zM8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg>FUEL</a><a href="Vitals.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px;color:#EDE8DF"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h6"/></svg>VITALS</a><a href="Stash.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="2" width="8" height="18" rx="4"/><path d="M7 11h8"/></svg>STASH</a><a href="Team.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="15" cy="9" r="2.5"/><path d="M2 19c0-4 3-6 6-6s6 2 6 6M14 14c3 0 6 1 6 5"/></svg>TEAM</a></nav>
+</div>
+</template>
+<script type="text/plain" data-logic="Vitals">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mood: 2, region: 'knee', sev: 3, logged: false }; }
+  renderVals() {
+    const st = this.state;
+    const pill = (on) => 'height:32px;border-radius:8px;font-family:Inter,sans-serif;font-size:13px;cursor:pointer;text-align:left;padding:0 10px;' +
+      (on ? 'background:#2A2620;color:#EDE8DF;border:1px solid #C8BFAA' : 'background:transparent;color:#EDE8DF;border:1px solid #2A2620');
+    const R = [
+      { id: 'shoulder', label: 'Right shoulder', x: 86, y: 50 },
+      { id: 'back', label: 'Lower back', x: 60, y: 104 },
+      { id: 'knee', label: 'Left knee', x: 46, y: 176 },
+      { id: 'achilles', label: 'Right Achilles', x: 76, y: 226 }
+    ];
+    const cur = R.find((r) => r.id === st.region) || R[2];
+    const moods = ['Drained', 'Low', 'Steady', 'Good', 'Sharp'].map((m, i) => ({
+      label: m,
+      pick: () => this.setState({ mood: i }),
+      style: 'flex:1;min-width:0;height:44px;border-radius:10px;font-family:Inter,sans-serif;font-size:12px;cursor:pointer;' +
+        (st.mood === i ? 'background:#EDE8DF;color:#0C0B09;border:1px solid #EDE8DF' : 'background:transparent;color:#EDE8DF;border:1px solid #2A2620')
+    }));
+    return {
+      moods,
+      regions: R.map((r) => ({ label: r.label, style: pill(r.id === st.region), pick: () => this.setState({ region: r.id, logged: false }) })),
+      sev: [1, 2, 3, 4, 5].map((n) => ({
+        label: String(n),
+        pick: () => this.setState({ sev: n, logged: false }),
+        style: 'flex:1;min-width:0;height:36px;border-radius:8px;font-family:Inter,sans-serif;font-size:13px;cursor:pointer;' +
+          (st.sev === n ? 'background:#C8BFAA;color:#0C0B09;border:1px solid #C8BFAA' : 'background:transparent;color:#EDE8DF;border:1px solid #2A2620')
+      })),
+      dotX: cur.x, dotY: cur.y,
+      regionName: cur.label.toLowerCase(),
+      sevVal: st.sev,
+      logged: st.logged,
+      logLabel: st.logged ? 'Logged ✓' : 'Log symptom',
+      log: () => this.setState({ logged: true })
+    };
+  }
+}
+</script>
+<template data-screen="Stash">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300">
+  <div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#EDE8DF;opacity:.9">He who smiles through pain for those who depend on him — that is power.</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">SUPPLEMENTS · NO AUTOSHIP</div>
+        <h1 style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px">Stash</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+      <a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E877B" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M3.7 14.3l1.5-1.5M12.8 5.2l1.5-1.5"/></svg></a>
+      <a href="Agora.dc.html" aria-label="Talk to Milo" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></a>
+      </div>
+    </div>
+
+    <div style="background:#141210;border:1px solid #2A2620;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="14" height="19" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></span><p style="margin:0;font-size:14px;line-height:1.5;color:#C8BFAA">Magnesium runs out Sunday. Same as last time, ready to ship.</p></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:14px">Magnesium · 120 caps</span>
+          <span style="font-size:12px;color:#8E877B">[YOUR PRICE] · arrives Thu</span>
+        </div>
+        <button type="button" onClick="{{ship}}" style="{{shipStyle}}">{{shipLabel}}</button>
+      </div>
+    </div>
+    <div style="border:1px solid #2A2620;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="14" height="19" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></span><p style="margin:0;font-size:14px;line-height:1.5;color:#C8BFAA">Dr. Patel suggested iron after your Nov 12 panel. Three options fit your filters: third-party tested, under $25, no gelatin.</p></div>
+      <a href="StashOptions.dc.html" style="font-size:13px;color:#EDE8DF">See the 3 options · doctor-reviewed →</a>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">YOUR STASH · 4 ITEMS</div>
+        <button type="button" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #2A2620;background:transparent;color:#EDE8DF;font-family:Inter,sans-serif;font-size:12px;display:flex;align-items:center;gap:6px">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1" y="3" width="12" height="9" rx="2"/><circle cx="7" cy="7.5" r="2.2"/><path d="M5 3l1-1.5h2L9 3"/></svg>Add by photo</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid #2A2620"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14px">Creatine monohydrate </span><span style="font-size:12px;color:#8E877B;white-space:nowrap">12 days left</span></div><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:3px;border-radius:2px;background:#2A2620"><div style="width:40%;height:3px;border-radius:2px;background:#EDE8DF"></div></div><span style="font-size:11.5px;color:#8E877B;white-space:nowrap">5 g daily · 2 missed this month</span></div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid #2A2620"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14px">Magnesium glycinate <span style="font-size:11px;color:#D9A35B;letter-spacing:1px">LOW</span></span><span style="font-size:12px;color:#8E877B;white-space:nowrap">6 days left</span></div><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:3px;border-radius:2px;background:#2A2620"><div style="width:12%;height:3px;border-radius:2px;background:#D9A35B"></div></div><span style="font-size:11.5px;color:#8E877B;white-space:nowrap">400 mg nightly</span></div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid #2A2620"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14px">Vitamin D3 + K2 </span><span style="font-size:12px;color:#8E877B;white-space:nowrap">41 days left</span></div><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:3px;border-radius:2px;background:#2A2620"><div style="width:70%;height:3px;border-radius:2px;background:#EDE8DF"></div></div><span style="font-size:11.5px;color:#8E877B;white-space:nowrap">1 softgel daily</span></div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid #2A2620"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14px">Whey isolate </span><span style="font-size:12px;color:#8E877B;white-space:nowrap">9 servings</span></div><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:3px;border-radius:2px;background:#2A2620"><div style="width:25%;height:3px;border-radius:2px;background:#EDE8DF"></div></div><span style="font-size:11.5px;color:#8E877B;white-space:nowrap">1 scoop post-session</span></div></div>
+    </div>
+
+  </div>
+
+  <nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#141210;border-top:1px solid #2A2620;display:flex;justify-content:space-around;padding-top:10px;box-sizing:border-box"><a href="Agora.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8L11 3l9 5M4 8v10M9 8v10M13 8v10M18 8v10M2 19h18"/></svg>AGORA</a><a href="Train.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8v6M6 6v10M16 6v10M19 8v6M6 11h10"/></svg>TRAIN</a><a href="Fuel.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11h16a8 8 0 0 1-16 0zM8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg>FUEL</a><a href="Vitals.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h6"/></svg>VITALS</a><a href="Stash.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px;color:#EDE8DF"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="2" width="8" height="18" rx="4"/><path d="M7 11h8"/></svg>STASH</a><a href="Team.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="15" cy="9" r="2.5"/><path d="M2 19c0-4 3-6 6-6s6 2 6 6M14 14c3 0 6 1 6 5"/></svg>TEAM</a></nav>
+</div>
+</template>
+<script type="text/plain" data-logic="Stash">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { shipped: false }; }
+  renderVals() {
+    const s = this.state.shipped;
+    return {
+      ship: () => this.setState({ shipped: !s }),
+      shipLabel: s ? 'Ordered ✓' : 'Ship it',
+      shipStyle: 'flex:none;height:44px;padding:0 18px;border-radius:10px;font-family:Inter,sans-serif;font-size:14px;cursor:pointer;' +
+        (s ? 'background:transparent;color:#C8BFAA;border:1px solid #C8BFAA' : 'background:#EDE8DF;color:#0C0B09;border:1px solid #EDE8DF')
+    };
+  }
+}
+</script>
+<template data-screen="StashOptions">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300">
+  <div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#EDE8DF;opacity:.9">He who smiles through pain for those who depend on him — that is power.</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">STASH · RECOMMENDED</div>
+        <h1 style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px">Iron · 3 options</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+      <a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E877B" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M3.7 14.3l1.5-1.5M12.8 5.2l1.5-1.5"/></svg></a>
+      <a href="Agora.dc.html" aria-label="Talk to Milo" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></a>
+      </div>
+    </div>
+
+    <a href="Stash.dc.html" style="font-size:13px;color:#8E877B">← Back to Stash</a>
+    <div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="14" height="19" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></span><p style="margin:0;font-size:13px;line-height:1.5;color:#C8BFAA">Dr. Patel suggested iron after your Nov 12 panel. These three fit your filters. She reviewed all three.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <span style="font-size:12px;border:1px solid #C8BFAA;border-radius:999px;padding:6px 10px">Third-party tested</span>
+      <span style="font-size:12px;border:1px solid #C8BFAA;border-radius:999px;padding:6px 10px">Under $25</span>
+      <span style="font-size:12px;border:1px solid #C8BFAA;border-radius:999px;padding:6px 10px">No gelatin</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+        <div style="{{o.box}}">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+            <span style="font-size:15px">{{o.name}}</span>
+            <span style="font-size:12px;color:#C8BFAA;white-space:nowrap">{{o.rank}}</span>
+          </div>
+          <span style="font-size:12px;color:#8E877B">{{o.detail}}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <span style="font-size:13px">[YOUR PRICE]</span>
+            <button type="button" onClick="{{o.pick}}" style="{{o.btn}}">{{o.label}}</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="font-size:12px;color:#8E877B">No autoship. Milo reminds you once when you're running low.</div>
+
+  </div>
+
+  <nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#141210;border-top:1px solid #2A2620;display:flex;justify-content:space-around;padding-top:10px;box-sizing:border-box"><a href="Agora.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8L11 3l9 5M4 8v10M9 8v10M13 8v10M18 8v10M2 19h18"/></svg>AGORA</a><a href="Train.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8v6M6 6v10M16 6v10M19 8v6M6 11h10"/></svg>TRAIN</a><a href="Fuel.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11h16a8 8 0 0 1-16 0zM8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg>FUEL</a><a href="Vitals.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h6"/></svg>VITALS</a><a href="Stash.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px;color:#EDE8DF"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="2" width="8" height="18" rx="4"/><path d="M7 11h8"/></svg>STASH</a><a href="Team.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="15" cy="9" r="2.5"/><path d="M2 19c0-4 3-6 6-6s6 2 6 6M14 14c3 0 6 1 6 5"/></svg>TEAM</a></nav>
+</div>
+</template>
+<script type="text/plain" data-logic="StashOptions">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: null }; }
+  renderVals() {
+    const list = [
+      { id: 'a', name: 'Iron bisglycinate · 90 caps', rank: 'Best fit', detail: 'Gentle on the stomach · NSF Certified · vegan capsule' },
+      { id: 'b', name: 'Iron + vitamin C · 60 tabs', rank: '2nd', detail: 'Vitamin C helps absorption · Informed Choice tested' },
+      { id: 'c', name: 'Liquid iron · 30 servings', rank: '3rd', detail: 'For people who dislike pills · third-party tested' }
+    ];
+    const p = this.state.picked;
+    return { opts: list.map((o) => {
+      const on = p === o.id;
+      return Object.assign({}, o, {
+        label: on ? 'Ordered ✓' : 'Order',
+        pick: () => this.setState({ picked: on ? null : o.id }),
+        box: 'border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;border:1px solid ' + (on ? '#C8BFAA' : '#2A2620'),
+        btn: 'height:40px;padding:0 16px;border-radius:10px;font-family:Inter,sans-serif;font-size:13px;cursor:pointer;' +
+          (on ? 'background:transparent;color:#C8BFAA;border:1px solid #C8BFAA' : 'background:#EDE8DF;color:#0C0B09;border:1px solid #EDE8DF')
+      });
+    }) };
+  }
+}
+</script>
+<template data-screen="Team">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300">
+  <div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#EDE8DF;opacity:.9">They are watching without knowing it. Be worth emulating.</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">SPECIALISTS · YOUR CALL</div>
+        <h1 style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px">Team</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+      <a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E877B" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M3.7 14.3l1.5-1.5M12.8 5.2l1.5-1.5"/></svg></a>
+      <a href="Agora.dc.html" aria-label="Talk to Milo" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></a>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:11px;letter-spacing:2px;color:#8E877B">YOUR TEAM</div>
+      <a href="Revoke.dc.html" style="color:#EDE8DF;display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">Coach Marcus Reed</span><span style="font-size:12px;color:#8E877B">Strength &amp; Hyrox · sees training, sleep, symptoms</span></div><span style="font-size:12px;color:#C8BFAA;white-space:nowrap">Manage →</span></div></a>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">Dr. Priya Patel, MD</span><span style="font-size:12px;color:#8E877B">Primary care · sees bloodwork, stack</span></div><span style="font-size:12px;color:#C8BFAA;white-space:nowrap">Panel reviewed</span></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="14" height="19" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></span><p style="margin:0;font-size:13px;line-height:1.5;color:#C8BFAA">Ranked by philosophy fit first, then experience. You choose — I never switch anyone for you.</p></div>
+    <div style="display:flex;gap:4px;overflow:hidden">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+        <button type="button" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{people}}" as="p" hint-placeholder-count="3">
+        <div style="border:1px solid #2A2620;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+              <span style="font-size:15px">{{p.name}}</span>
+              <span style="font-size:12px;color:#8E877B">{{p.focus}}</span>
+            </div>
+            <a href="Consent.dc.html" style="flex:none;height:40px;padding:0 14px;border-radius:10px;border:1px solid #C8BFAA;color:#EDE8DF;font-size:13px;display:flex;align-items:center">Connect</a>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px">
+            <span style="color:#C8BFAA">{{p.fit}}</span>
+            <span style="color:#8E877B">· {{p.mode}}</span>
+          </div>
+          <sc-if value="{{p.hasBfe}}" hint-placeholder-val="{{ false }}">
+            <div style="align-self:flex-start;font-size:11.5px;border:1px dashed #7A7468;border-radius:6px;padding:4px 8px;color:#EDE8DF">BFE · {{p.bfe}}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+  </div>
+
+  <nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#141210;border-top:1px solid #2A2620;display:flex;justify-content:space-around;padding-top:10px;box-sizing:border-box"><a href="Agora.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8L11 3l9 5M4 8v10M9 8v10M13 8v10M18 8v10M2 19h18"/></svg>AGORA</a><a href="Train.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8v6M6 6v10M16 6v10M19 8v6M6 11h10"/></svg>TRAIN</a><a href="Fuel.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11h16a8 8 0 0 1-16 0zM8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg>FUEL</a><a href="Vitals.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h6"/></svg>VITALS</a><a href="Stash.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="2" width="8" height="18" rx="4"/><path d="M7 11h8"/></svg>STASH</a><a href="Team.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px;color:#EDE8DF"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="15" cy="9" r="2.5"/><path d="M2 19c0-4 3-6 6-6s6 2 6 6M14 14c3 0 6 1 6 5"/></svg>TEAM</a></nav>
+</div>
+</template>
+<script type="text/plain" data-logic="Team">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'All' }; }
+  renderVals() {
+    const all = [
+      { name: 'Dana Okafor, RD', focus: 'Physique nutrition · 9 yrs', fit: 'Strong fit · animal-based & flexible', mode: 'Online', tags: ['Physique'], bfe: '' },
+      { name: 'Jordan Vale, CSCS', focus: 'Hyrox & conditioning · 6 yrs', fit: 'Strong fit · Hyrox, strength', mode: 'In person', tags: ['Hyrox', 'Strength'], bfe: 'Life Time membership, Chicago Loop' },
+      { name: 'Sam Reyes', focus: 'Physique & strength coach · 7 yrs', fit: 'Good fit · aesthetics, powerbuilding', mode: 'Online + in person', tags: ['Physique', 'Strength'], bfe: '' },
+      { name: 'Dr. Lena Brooks, DO', focus: 'Lipids & metabolic health · 11 yrs', fit: 'Good fit · classic markers', mode: 'Telehealth', tags: ['Bloodwork'], bfe: '' }
+    ];
+    const f = this.state.f;
+    const people = all.filter((p) => f === 'All' || p.tags.indexOf(f) >= 0).map((p) => Object.assign({}, p, { hasBfe: !!p.bfe }));
+    const filters = ['All', 'Strength', 'Hyrox', 'Physique', 'Bloodwork'].map((x) => ({
+      label: x,
+      pick: () => this.setState({ f: x }),
+      style: 'flex:none;height:40px;padding:0 9px;border-radius:999px;font-family:Inter,sans-serif;font-size:12px;cursor:pointer;' +
+        (x === f ? 'background:#EDE8DF;color:#0C0B09;border:1px solid #EDE8DF' : 'background:transparent;color:#EDE8DF;border:1px solid #2A2620')
+    }));
+    return { people, filters };
+  }
+}
+</script>
+<template data-screen="Consent">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300">
+  <div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#EDE8DF;opacity:.9">They are watching without knowing it. Be worth emulating.</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">CONNECT · DANA OKAFOR, RD</div>
+        <h1 style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px">Share with Dana</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+      <a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E877B" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M3.7 14.3l1.5-1.5M12.8 5.2l1.5-1.5"/></svg></a>
+      <a href="Agora.dc.html" aria-label="Talk to Milo" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></a>
+      </div>
+    </div>
+
+    <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <p style="margin:0;font-size:15px;line-height:1.5">Dana sees <strong style="font-weight:500">only what's checked.</strong> Nothing else, ever. Milo pre-checked what a dietitian usually needs — change anything.</p>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <sc-for list="{{fields}}" as="f" hint-placeholder-count="8">
+            <button type="button" onClick="{{f.toggle}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.mark}} {{f.label}}</button>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="font-size:11px;letter-spacing:2px;color:#8E877B">HOW OFTEN</div>
+          <div style="display:flex;gap:8px">
+            <button type="button" onClick="{{pickDaily}}" style="{{dailyStyle}}">Daily snapshot</button>
+            <button type="button" onClick="{{pickLive}}" style="{{liveStyle}}">Live</button>
+          </div>
+          <sc-if value="{{live}}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:12px;color:#C8BFAA">Live access is its own consent. You'll confirm it on the next screen.</div>
+          </sc-if>
+        </div>
+        <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:#EDE8DF">
+          <li>Dana can't change your data. Her advice reaches you through Milo.</li>
+          <li>Every time she looks is logged. You can see the log.</li>
+          <li>Revoke anytime and access ends at once. Notes she already made stay in her records.</li>
+        </ul>
+        <label style="display:flex;gap:12px;align-items:center;min-height:44px;font-size:14px;cursor:pointer">
+          <input type="checkbox" onChange="{{toggleAgree}}" style="width:22px;height:22px;accent-color:#C8BFAA">
+          I understand what I'm sharing and with whom.
+        </label>
+        <button type="button" onClick="{{grant}}" disabled="{{cantGrant}}" style="{{grantStyle}}">Share {{count}} items with Dana</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;padding-top:24px">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.2">Connected.</div>
+        <div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="14" height="19" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></span><p style="margin:0;font-size:15px;line-height:1.5;color:#C8BFAA">Dana sees a daily snapshot of {{count}} items from 6 am tomorrow. You can change or end this in Team at any time.</p></div>
+        <a href="Team.dc.html" style="height:52px;border-radius:12px;background:#EDE8DF;color:#0C0B09;font-size:15px;display:flex;align-items:center;justify-content:center">Back to Team</a>
+      </div>
+    </sc-if>
+
+  </div>
+
+  
+</div>
+</template>
+<script type="text/plain" data-logic="Consent">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: { diary: true, macros: true, body: true, blood: true, stack: true, sleep: false, training: false, symptoms: false }, live: false, agree: false, done: false };
+  }
+  renderVals() {
+    const st = this.state;
+    const names = [['diary', 'Food diary'], ['macros', 'Macros & targets'], ['body', 'Body composition'], ['blood', 'Blood nutrition markers'], ['stack', 'Supplement stack'], ['sleep', 'Sleep'], ['training', 'Training'], ['symptoms', 'Symptom log']];
+    const fields = names.map(([k, l]) => {
+      const on = !!st.on[k];
+      return {
+        label: l, on: on ? 'true' : 'false', mark: on ? '✓' : '+',
+        toggle: () => this.setState({ on: Object.assign({}, st.on, { [k]: !on }) }),
+        style: 'min-height:44px;border-radius:10px;padding:8px 10px;text-align:left;font-family:Inter,sans-serif;font-size:13px;cursor:pointer;' +
+          (on ? 'background:#141210;color:#EDE8DF;border:1px solid #C8BFAA' : 'background:transparent;color:#8E877B;border:1px dashed #2A2620')
+      };
+    });
+    const count = names.filter(([k]) => st.on[k]).length;
+    const seg = (sel) => 'flex:1;height:44px;border-radius:10px;font-family:Inter,sans-serif;font-size:13px;cursor:pointer;' +
+      (sel ? 'background:#EDE8DF;color:#0C0B09;border:1px solid #EDE8DF' : 'background:transparent;color:#EDE8DF;border:1px solid #2A2620');
+    const can = st.agree && count > 0;
+    return {
+      asking: !st.done, done: st.done, fields, count,
+      live: st.live,
+      dailyStyle: seg(!st.live), liveStyle: seg(st.live),
+      pickDaily: () => this.setState({ live: false }),
+      pickLive: () => this.setState({ live: true }),
+      toggleAgree: (e) => this.setState({ agree: e.target.checked }),
+      cantGrant: !can,
+      grant: () => { if (can) this.setState({ done: true }); },
+      grantStyle: 'height:52px;border-radius:12px;font-family:Inter,sans-serif;font-size:15px;border:0;' +
+        (can ? 'background:#EDE8DF;color:#0C0B09;cursor:pointer' : 'background:#2A2620;color:#8E877B;cursor:not-allowed')
+    };
+  }
+}
+</script>
+<template data-screen="Revoke">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300">
+  <div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#EDE8DF;opacity:.9">They are watching without knowing it. Be worth emulating.</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">TEAM · MANAGE ACCESS</div>
+        <h1 style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px">Coach Marcus</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+      <a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E877B" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M3.7 14.3l1.5-1.5M12.8 5.2l1.5-1.5"/></svg></a>
+      <a href="Agora.dc.html" aria-label="Talk to Milo" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></a>
+      </div>
+    </div>
+
+    <sc-if value="{{active}}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-size:14px;line-height:1.5">Strength &amp; Hyrox coach · connected Nov 30 · <span style="color:#C8BFAA">daily snapshot</span></div>
+        <div style="display:flex;flex-direction:column">
+          <div style="font-size:11px;letter-spacing:2px;color:#8E877B">WHAT MARCUS CAN SEE</div>
+          <sc-for list="{{fields}}" as="f" hint-placeholder-count="5">
+            <button type="button" onClick="{{f.flip}}" aria-pressed="{{f.aria}}" style="{{f.style}}"><span>{{f.name}}</span><span style="font-size:12px">{{f.state}}</span></button>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:11px;letter-spacing:2px;color:#8E877B">RECENT VIEWS</div>
+          <span style="font-size:13px">Today 9:14 am · training, sleep</span>
+          <span style="font-size:13px">Nov 30 · symptoms</span>
+        </div>
+        <button type="button" onClick="{{ask}}" style="height:52px;border-radius:12px;border:1px solid #D9A35B;background:transparent;color:#D9A35B;font-family:Inter,sans-serif;font-size:15px;cursor:pointer">End Marcus's access</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ended}}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;padding-top:20px">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:30px">Access ended.</div>
+        <div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;margin-top:2px"><svg width="14" height="19" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></span><p style="margin:0;font-size:15px;line-height:1.5;color:#C8BFAA">Marcus can't see anything new from now on. Notes he already made stay in his records. Your history with him is in your vault.</p></div>
+        <a href="Team.dc.html" style="height:52px;border-radius:12px;background:#EDE8DF;color:#0C0B09;font-size:15px;display:flex;align-items:center;justify-content:center">Back to Team</a>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <sc-if value="{{confirming}}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:20;background:rgba(12,11,9,.72)">
+      <div style="position:absolute;left:0;right:0;bottom:0;background:#141210;border-top:1px solid #2A2620;border-radius:20px 20px 0 0;padding:24px 24px 34px;display:flex;flex-direction:column;gap:14px">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:26px">End Marcus's access?</div>
+        <p style="margin:0;font-size:14px;line-height:1.5">He'll stop seeing your data immediately. Your history with him stays in your Explanation Vault.</p>
+        <button type="button" onClick="{{end}}" style="height:52px;border-radius:12px;border:0;background:#D9A35B;color:#0C0B09;font-family:Inter,sans-serif;font-size:15px;cursor:pointer">End access</button>
+        <button type="button" onClick="{{cancel}}" style="height:48px;border-radius:12px;border:1px solid #2A2620;background:transparent;color:#EDE8DF;font-family:Inter,sans-serif;font-size:14px;cursor:pointer">Cancel</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#141210;border-top:1px solid #2A2620;display:flex;justify-content:space-around;padding-top:10px;box-sizing:border-box"><a href="Agora.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8L11 3l9 5M4 8v10M9 8v10M13 8v10M18 8v10M2 19h18"/></svg>AGORA</a><a href="Train.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8v6M6 6v10M16 6v10M19 8v6M6 11h10"/></svg>TRAIN</a><a href="Fuel.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11h16a8 8 0 0 1-16 0zM8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg>FUEL</a><a href="Vitals.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h6"/></svg>VITALS</a><a href="Stash.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="2" width="8" height="18" rx="4"/><path d="M7 11h8"/></svg>STASH</a><a href="Team.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px;color:#EDE8DF"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="15" cy="9" r="2.5"/><path d="M2 19c0-4 3-6 6-6s6 2 6 6M14 14c3 0 6 1 6 5"/></svg>TEAM</a></nav>
+</div>
+</template>
+<script type="text/plain" data-logic="Revoke">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { on: { training: true, sleep: true, symptoms: true, food: false, blood: false }, step: 'manage' }; }
+  renderVals() {
+    const st = this.state;
+    const names = [['training', 'Training'], ['sleep', 'Sleep and recovery'], ['symptoms', 'Symptom log'], ['food', 'Food and macros'], ['blood', 'Bloodwork']];
+    return {
+      active: st.step !== 'ended', ended: st.step === 'ended', confirming: st.step === 'confirm',
+      fields: names.map(([k, n]) => {
+        const on = !!st.on[k];
+        return { name: n, aria: on ? 'true' : 'false', state: on ? 'Shared ✓' : 'Not shared',
+          flip: () => this.setState({ on: Object.assign({}, st.on, { [k]: !on }) }),
+          style: 'display:flex;justify-content:space-between;align-items:center;min-height:48px;background:transparent;border:0;border-bottom:1px solid #2A2620;padding:0;font-family:Inter,sans-serif;font-size:14px;cursor:pointer;text-align:left;' +
+            (on ? 'color:#EDE8DF' : 'color:#8E877B') };
+      }),
+      ask: () => this.setState({ step: 'confirm' }),
+      cancel: () => this.setState({ step: 'manage' }),
+      end: () => this.setState({ step: 'ended' })
+    };
+  }
+}
+</script>
+<template data-screen="Settings">
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300">
+  <div style="padding:50px 24px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#EDE8DF;opacity:.9">They are watching without knowing it. Be worth emulating.</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:2px;color:#8E877B">YOU · MILO · DATA</div>
+        <h1 style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px">Settings</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+      <a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E877B" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M3.7 14.3l1.5-1.5M12.8 5.2l1.5-1.5"/></svg></a>
+      <a href="Agora.dc.html" aria-label="Talk to Milo" style="width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid #2A2620;background:#141210;display:flex;align-items:center;justify-content:center"><svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg></a>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <div style="font-size:11px;letter-spacing:2px;color:#8E877B">MILO</div>
+      <sc-for list="{{toggles}}" as="t" hint-placeholder-count="2">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #2A2620">
+          <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">{{t.name}}</span><span style="font-size:12px;color:#8E877B">{{t.sub}}</span></div>
+          <button type="button" role="switch" aria-checked="{{t.aria}}" aria-label="{{t.name}}" onClick="{{t.flip}}" style="{{t.track}}"><span style="{{t.knob}}"></span></button>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div style="font-size:11px;letter-spacing:2px;color:#8E877B">SHARING</div>
+      <a href="Revoke.dc.html" style="color:#EDE8DF"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">Coach Marcus Reed</span><span style="font-size:12px;color:#8E877B">Training, sleep, symptoms · daily</span></div><span style="font-size:13px;color:#C8BFAA;white-space:nowrap">Manage →</span></div></a>
+      <a href="Revoke.dc.html" style="color:#EDE8DF"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">Dr. Priya Patel, MD</span><span style="font-size:12px;color:#8E877B">Bloodwork, stack · daily</span></div><span style="font-size:13px;color:#C8BFAA;white-space:nowrap">Manage →</span></div></a>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">Apple Health</span><span style="font-size:12px;color:#8E877B">Sleep, HRV, steps, workouts</span></div><span style="font-size:13px;color:#8E877B;white-space:nowrap">Connected</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div style="font-size:11px;letter-spacing:2px;color:#8E877B">YOUR DATA</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">Access log</span><span style="font-size:12px;color:#8E877B">Who viewed what, and when</span></div><span style="font-size:13px;color:#8E877B;white-space:nowrap">View →</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">Download my data</span><span style="font-size:12px;color:#8E877B">Everything you've logged</span></div><span style="font-size:13px;color:#8E877B;white-space:nowrap">Request →</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid #2A2620"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px">Your why</span><span style="font-size:12px;color:#8E877B">“Maya. Being here at 80.”</span></div><span style="font-size:13px;color:#8E877B;white-space:nowrap">Edit →</span></div>
+    </div>
+
+  </div>
+
+  <nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#141210;border-top:1px solid #2A2620;display:flex;justify-content:space-around;padding-top:10px;box-sizing:border-box"><a href="Agora.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8L11 3l9 5M4 8v10M9 8v10M13 8v10M18 8v10M2 19h18"/></svg>AGORA</a><a href="Train.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8v6M6 6v10M16 6v10M19 8v6M6 11h10"/></svg>TRAIN</a><a href="Fuel.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11h16a8 8 0 0 1-16 0zM8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg>FUEL</a><a href="Vitals.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h6"/></svg>VITALS</a><a href="Stash.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="2" width="8" height="18" rx="4"/><path d="M7 11h8"/></svg>STASH</a><a href="Team.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:10px;letter-spacing:1px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="15" cy="9" r="2.5"/><path d="M2 19c0-4 3-6 6-6s6 2 6 6M14 14c3 0 6 1 6 5"/></svg>TEAM</a></nav>
+</div>
+</template>
+<script type="text/plain" data-logic="Settings">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { rem: true, name: true }; }
+  renderVals() {
+    const mk = (key, name, sub) => {
+      const on = !!this.state[key];
+      return {
+        name, sub, aria: on ? 'true' : 'false',
+        flip: () => this.setState({ [key]: !on }),
+        track: 'flex:none;width:52px;height:32px;border-radius:16px;border:0;padding:3px;cursor:pointer;display:flex;' +
+          (on ? 'background:#C8BFAA;justify-content:flex-end' : 'background:#2A2620;justify-content:flex-start'),
+        knob: 'width:26px;height:26px;border-radius:13px;display:block;background:' + (on ? '#0C0B09' : '#8E877B')
+      };
+    };
+    return { toggles: [
+      mk('rem', 'In-workout reminders', 'Short lines during hard sets and rest. Workouts only.'),
+      mk('name', 'Use your why by name', '“Maya needs you” instead of “They need you”')
+    ] };
+  }
+}
+</script>
+<script>
+{
+  // A tiny runtime for the prototype's screen templates: {{holes}}, <sc-for>, <sc-if>, on* handlers.
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(p) { this.state = Object.assign({}, this.state, typeof p === 'function' ? p(this.state) : p); render(); }
+    forceUpdate() { render(); }
+  }
+  const frame = document.getElementById('frame');
+  const tpls = {}, logics = {}, comps = {};
+  for (const t of document.querySelectorAll('template[data-screen]')) tpls[t.dataset.screen] = t;
+  for (const s of document.querySelectorAll('script[data-logic]')) {
+    logics[s.dataset.logic] = new Function('DCLogic', s.textContent + '\nreturn Component;')(DCLogic);
+  }
+  const look = (path, scope) => {
+    path = path.trim();
+    if (path === 'true') return true; if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
+  };
+  const whole = /^\{\{([^}]+)\}\}$/;
+  const interp = (str, scope) => str.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(p, scope); return v == null ? '' : String(v); });
+  const EVENTS = { onclick: 'click', oninput: 'input', onchange: 'change' };
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { out.appendChild(document.createTextNode(interp(node.nodeValue, scope))); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = look((node.getAttribute('list') || '').replace(/[{}]/g, ''), scope) || [];
+      const as = node.getAttribute('as') || 'item';
+      list.forEach((item, i) => { const sc = Object.assign({}, scope, { [as]: item, $index: i }); for (const c of node.childNodes) build(c, sc, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      if (look((node.getAttribute('value') || '').replace(/[{}]/g, ''), scope)) for (const c of node.childNodes) build(c, scope, out);
+      return;
+    }
+    const el = node.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(node.namespaceURI, node.tagName) : document.createElement(tag);
+    for (const a of node.attributes) {
+      if (a.name.startsWith('hint-')) continue;
+      const m = a.value.match(whole);
+      const ev = EVENTS[a.name.toLowerCase()];
+      if (ev) { const fn = m && look(m[1], scope); if (typeof fn === 'function') el.addEventListener(ev, fn); continue; }
+      if (a.name === 'disabled') { const v = m ? look(m[1], scope) : true; if (v) el.setAttribute('disabled', ''); continue; }
+      if (a.name === 'value' && tag === 'input') { el.value = m ? (look(m[1], scope) ?? '') : a.value; el.setAttribute('value', el.value); continue; }
+      el.setAttribute(a.name, interp(a.value, scope));
+    }
+    const kids = tag === 'template' ? node.content.childNodes : node.childNodes;
+    for (const c of kids) build(c, scope, el);
+    out.appendChild(el);
+  }
+  let current = null;
+  function render() {
+    const comp = comps[current];
+    const vals = comp.renderVals ? comp.renderVals() : {};
+    const act = document.activeElement, id = act && act.id, sel = act && act.selectionStart;
+    const frag = document.createDocumentFragment();
+    for (const c of tpls[current].content.childNodes) build(c, vals, frag);
+    frame.replaceChildren(frag);
+    if (id) { const e = document.getElementById(id); if (e) { e.focus(); try { e.setSelectionRange(sel, sel); } catch (x) {} } }
+  }
+  function show(name) {
+    if (!tpls[name]) name = 'Agora';
+    current = name;
+    if (!comps[name]) comps[name] = new logics[name]({});
+    render();
+    try { localStorage.setItem('croton-screen', name); } catch (e) {}
+    if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+  }
+  frame.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    const m = h.match(/^([A-Za-z]+)\.dc\.html/);
+    if (m) { e.preventDefault(); show(m[1]); }
+  });
+  function fit() {
+    const s = Math.min(innerWidth / 390, innerHeight / 844);
+    frame.style.transform = 'scale(' + s + ')';
+  }
+  addEventListener('resize', fit); fit();
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ban = document.getElementById('banner');
+  if (!standalone) { ban.style.display = 'block'; ban.addEventListener('click', () => { ban.style.display = 'none'; }); }
+  let start = location.hash.slice(1);
+  if (!start) { try { start = localStorage.getItem('croton-screen'); } catch (e) {} }
+  show(start || 'Main');
+}
+</script>
+</body>
+</html>
