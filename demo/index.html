@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Croton</title>
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="theme-color" content="#0C0B09">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -23,6 +24,7 @@ html,body{margin:0;height:100%;background:#0C0B09;overflow:hidden;-webkit-tap-hi
 #frame>div[style*="padding:72px 28px 40px"]{padding-top:max(72px,calc(env(safe-area-inset-top) + 40px))!important}
 nav[aria-label=Tabs]{position:fixed!important;height:calc(64px + env(safe-area-inset-bottom))!important;z-index:10}
 [style*="z-index:20"]{position:fixed!important}
+nav[aria-label=Tabs]::after{content:"v2";position:absolute;right:10px;top:3px;font:300 9px Inter,sans-serif;color:#5F594F}
 [style*="opacity:.9"]{opacity:1!important;color:#D9D3C8!important}
 #banner{position:fixed;left:0;right:0;bottom:0;width:100%;border:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#141210;border-top:1px solid #2A2620;color:#C8BFAA;font:300 13px Inter,sans-serif;text-align:center;display:none}
 button,a,input,select{font-family:Inter,sans-serif}
