@@ -28,7 +28,7 @@ html,body{height:100%}
 nav[aria-label=Tabs]{position:absolute!important;left:0;right:0;bottom:0!important;height:calc(64px + env(safe-area-inset-bottom))!important;z-index:10}
 [style*="z-index:20"]{position:absolute!important}
 [style*="opacity:.9"]{opacity:1!important;color:#D9D3C8!important}
-nav[aria-label=Tabs]::after{content:"updated dec 2 · 10:21am";position:absolute;right:10px;top:3px;font:300 9px Inter,sans-serif;color:#5F594F}
+nav[aria-label=Tabs]::after{content:"updated dec 2 · 4:17pm";position:absolute;right:10px;top:3px;font:300 9px Inter,sans-serif;color:#5F594F}
 [style*="opacity:.9"]{opacity:1!important;color:#D9D3C8!important}
 #banner{position:fixed;left:0;right:0;bottom:0;width:100%;border:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#141210;border-top:1px solid #2A2620;color:#C8BFAA;font:300 13px Inter,sans-serif;text-align:center;display:none}
 button,a,input,select{font-family:Inter,sans-serif}
@@ -123,6 +123,12 @@ a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
 a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
 
 
+/* Trias */
+
+
+a{color:#EDE8DF}
+input::placeholder{color:#5F594F}
+
 </style>
 </head>
 <body>
@@ -153,7 +159,7 @@ a{color:#8E877B;text-decoration:none}a:hover{color:#EDE8DF}
   <div style="margin-top:12px;border-top:1px solid #2A2620;border-bottom:1px solid #2A2620;padding:18px 4px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.35;color:#EDE8DF">{{preview}}</div>
 
   <div style="flex:1"></div>
-  <a href="Agora.dc.html" style="display:flex;align-items:center;justify-content:center;height:56px;border-radius:12px;background:#EDE8DF;color:#0C0B09;text-decoration:none;font-size:15px;font-weight:400;letter-spacing:1px">Begin</a>
+  <a href="Trias.dc.html" style="display:flex;align-items:center;justify-content:center;height:56px;border-radius:12px;background:#EDE8DF;color:#0C0B09;text-decoration:none;font-size:15px;font-weight:400;letter-spacing:1px">Next</a>
   <p style="margin:14px 0 0;text-align:center;font-size:12px;color:#8E877B">Milo updates your why as he learns you. You can change it anytime.</p>
 </div>
 </template>
@@ -1265,6 +1271,86 @@ class Component extends DCLogic {
 </template>
 <script type="text/plain" data-logic="Recipes">
 class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+<template data-screen="Trias">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0C0B09;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300;display:flex;flex-direction:column;padding:50px 24px 28px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline">
+    <a href="Main.dc.html" style="font-size:13px;color:#8E877B;text-decoration:none">‹ Your why</a>
+    <span style="font-size:11px;letter-spacing:2px;color:#8E877B">2 OF 2</span>
+  </div>
+  <div style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px;margin-top:10px">Your Trias</div>
+  <div style="margin-top:14px;display:flex;gap:10px;align-items:flex-start">
+    <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#C8BFAA" stroke-width="1.2" role="img" aria-label="Milo" style="flex:none;margin-top:2px"><line x1="8" y1="1" x2="8" y2="21"/><path d="M8 4c4 0 4 3 0 3.5S4 11 8 11s4 3 0 3.5S4 17 8 18"/></svg>
+    <p style="margin:0;font-size:14.5px;line-height:1.55">Now three goals. The big ones, months away, that you'd be proud to hit. Each becomes a corner of your Trias, and it fills as you close in.</p>
+  </div>
+
+  <div style="margin-top:8px;display:flex;justify-content:center">
+    <svg width="200" height="146" viewBox="0 0 230 168" role="img" aria-label="Your Trias preview">
+      <polygon points="115,22 199,142 31,142" fill="none" stroke="#3A352E"/>
+      <polygon points="115,62 171,142 59,142" fill="none" stroke="#221F1B"/>
+      <polygon points="115,102 143,142 87,142" fill="none" stroke="#221F1B"/>
+      <circle cx="115" cy="22" r="4" fill="{{d1}}"/><circle cx="199" cy="142" r="4" fill="{{d2}}"/><circle cx="31" cy="142" r="4" fill="{{d3}}"/>
+      <text x="115" y="12" text-anchor="middle" font-family="Inter" font-size="10" letter-spacing="1" fill="#8E877B">{{t1}}</text>
+      <text x="226" y="160" text-anchor="end" font-family="Inter" font-size="10" letter-spacing="1" fill="#8E877B">{{t2}}</text>
+      <text x="4" y="160" text-anchor="start" font-family="Inter" font-size="10" letter-spacing="1" fill="#8E877B">{{t3}}</text>
+    </svg>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="flex:none;width:22px;font-family:'Cormorant Garamond',serif;font-size:20px;color:#C8BFAA">I</span>
+      <input id="g1" aria-label="Goal 1" value="{{g1}}" onInput="{{set1}}" placeholder="e.g. Squat 150 kg" style="flex:1;min-width:0;background:#141210;border:1px solid #2A2620;border-radius:10px;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300;font-size:15px;padding:12px 14px;outline:none">
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="flex:none;width:22px;font-family:'Cormorant Garamond',serif;font-size:20px;color:#C8BFAA">II</span>
+      <input id="g2" aria-label="Goal 2" value="{{g2}}" onInput="{{set2}}" placeholder="e.g. Sub-90 Hyrox" style="flex:1;min-width:0;background:#141210;border:1px solid #2A2620;border-radius:10px;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300;font-size:15px;padding:12px 14px;outline:none">
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="flex:none;width:22px;font-family:'Cormorant Garamond',serif;font-size:20px;color:#C8BFAA">III</span>
+      <input id="g3" aria-label="Goal 3" value="{{g3}}" onInput="{{set3}}" placeholder="e.g. 15% body fat" style="flex:1;min-width:0;background:#141210;border:1px solid #2A2620;border-radius:10px;color:#EDE8DF;font-family:Inter,sans-serif;font-weight:300;font-size:15px;padding:12px 14px;outline:none">
+    </div>
+  </div>
+
+  <div style="margin-top:12px;font-size:11px;letter-spacing:2px;color:#8E877B">OR TAP ONE</div>
+  <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+      <button type="button" onClick="{{c.pick}}" style="background:transparent;border:1px solid #2A2620;border-radius:999px;color:#C8BFAA;font-family:Inter,sans-serif;font-weight:300;font-size:12.5px;padding:8px 12px;min-height:36px;cursor:pointer">{{c.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="flex:1"></div>
+  <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}">
+    <a href="Agora.dc.html" style="flex:none;display:flex;align-items:center;justify-content:center;height:56px;border-radius:12px;background:#EDE8DF;color:#0C0B09;text-decoration:none;font-size:15px;font-weight:400;letter-spacing:1px">Begin</a>
+  </sc-if>
+  <sc-if value="{{notReady}}" hint-placeholder-val="{{ true }}">
+    <div aria-disabled="true" style="flex:none;display:flex;align-items:center;justify-content:center;height:56px;border-radius:12px;border:1px solid #2A2620;color:#8E877B;font-size:15px;letter-spacing:1px">{{left}}</div>
+  </sc-if>
+  <p style="margin:12px 0 0;text-align:center;font-size:12px;color:#8E877B">You can change your Trias any time from Agora's sidebar.</p>
+</div>
+</template>
+<script type="text/plain" data-logic="Trias">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { g1: '', g2: '', g3: '' }; }
+  renderVals() {
+    const s = this.state;
+    const opts = ['Squat 150 kg', 'Sub-90 Hyrox', '15% body fat', 'Deadlift 2× bodyweight', '5K under 22 min', 'Resting HR under 50'];
+    const short = (t, n) => t ? (t.length > 18 ? t.slice(0, 17) + '…' : t).toUpperCase() : 'GOAL ' + n;
+    const filled = [s.g1, s.g2, s.g3].filter((g) => g.trim()).length;
+    const fill = (v) => {
+      const k = !s.g1.trim() ? 'g1' : !s.g2.trim() ? 'g2' : !s.g3.trim() ? 'g3' : null;
+      if (k) this.setState({ [k]: v });
+    };
+    return {
+      g1: s.g1, g2: s.g2, g3: s.g3,
+      set1: (e) => this.setState({ g1: e.target.value }), set2: (e) => this.setState({ g2: e.target.value }), set3: (e) => this.setState({ g3: e.target.value }),
+      t1: short(s.g1, 1), t2: short(s.g2, 2), t3: short(s.g3, 3),
+      d1: s.g1.trim() ? '#C8BFAA' : '#3A352E', d2: s.g2.trim() ? '#C8BFAA' : '#3A352E', d3: s.g3.trim() ? '#C8BFAA' : '#3A352E',
+      chips: opts.filter((o) => ![s.g1, s.g2, s.g3].includes(o)).slice(0, 4).map((o) => ({ label: o, pick: () => fill(o) })),
+      ready: filled === 3, notReady: filled < 3,
+      left: filled === 2 ? 'One more goal' : (3 - filled) + ' more goals'
+    };
+  }
+}
 </script>
 <script>
 {
