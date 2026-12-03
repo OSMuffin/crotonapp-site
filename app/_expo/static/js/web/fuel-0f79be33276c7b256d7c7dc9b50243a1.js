@@ -1,1 +1,0 @@
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return l}});var t=r(d[0]),n=r(d[1]),c=r(d[2]);function l(){return(0,c.jsx)(t.Screen,{label:"COMING SOON",title:"Fuel",children:(0,c.jsx)(n.MiloLine,{text:"Food diary and macros come in slice 5."})})}},763,[777,780,6]);
