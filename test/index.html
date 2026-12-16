@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head><script>(function(){
+var P="croton-test:",S=Storage.prototype,L=window.localStorage,g=S.getItem,st=S.setItem,r=S.removeItem,k=S.key,
+d=Object.getOwnPropertyDescriptor(S,"length");
+function m(t){return t===L}
+function own(t){var a=[];for(var i=0;i<d.get.call(t);i++){var x=k.call(t,i);if(x&&x.indexOf(P)===0)a.push(x.slice(P.length))}return a}
+S.getItem=function(x){return g.call(this,m(this)?P+x:x)};
+S.setItem=function(x,v){return st.call(this,m(this)?P+x:x,v)};
+S.removeItem=function(x){return r.call(this,m(this)?P+x:x)};
+S.key=function(i){return m(this)?(own(this)[i]||null):k.call(this,i)};
+Object.defineProperty(S,"length",{configurable:true,get:function(){return m(this)?own(this).length:d.get.call(this)}});
+S.clear=function(){if(!m(this))return;var t=this;own(t).forEach(function(x){r.call(t,P+x)})};
+var q=new URLSearchParams(location.search).get("to");if(q&&q.indexOf("/test")===0)history.replaceState(null,"",q);
+})()</script>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Croton</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <meta name="theme-color" content="#141210">
+<link rel="icon" href="/test/favicon.ico"/><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Croton Test"><link rel="manifest" href="/test/manifest.webmanifest"><link rel="apple-touch-icon" href="/test/icon-180.png"><!-- iPhone Safari zooms into any text box under 16px, so text boxes are 16px on the web. --><!-- The page itself never scrolls (only the app inside it does): with min-height 100lvh the page was taller than the screen
+     while Safari showed its toolbar, so a long screen like Settings could drag the bottom menu down and cut it off (2026-12-10). --><style>html{background:#0C0B09;height:100%;overscroll-behavior:none}body{background:#0C0B09;position:fixed;inset:0;height:100%;overflow:hidden;overscroll-behavior:none}#root{height:100%}input,textarea{font-size:16px!important}</style></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/test/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/test/_expo/static/js/web/__common-05869c04d19a54adcf49dc1c6f5e95e7.js" defer></script><script src="/test/_expo/static/js/web/entry-5d68f3920d704927d2287265f5f2b80c.js" defer></script>
+</body>
+</html>
