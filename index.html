@@ -80,7 +80,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
     <p class="why">You are building a bridge. Every session is a stone.</p>
     <h1>One coach. Everything logged. The right specialists.</h1>
-    <p class="lede">Croton brings your training, food, sleep and supplements into one app, guided by Milo, an AI coach who tells you what matters today in one line. Then it connects you with real coaches, dietitians and doctors who train and eat like you do.</p>
+    <p class="lede">Croton brings your training, food, sleep and supplements into one app, guided by Milo, an AI coach who tells you what matters today in one line. And it lets your coach see your week, only with your yes.</p>
     <form id="waitlist" data-kind="user" novalidate>
       <div class="row">
         <label class="sr" for="w-email">Email</label>
@@ -88,7 +88,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <button type="submit">Join early access</button>
       </div>
       <p class="msg" role="status" aria-live="polite"></p>
-      <p class="fine">iPhone first, launching 2027. We'll only email you about Croton.</p>
+      <p class="fine">Opens January 1, 2027 in your phone's browser, with the iPhone app later in 2027. We'll only email you about Croton.</p>
     </form>
   </div>
   <div class="phone" role="img" aria-label="The Croton app's Agora screen: Milo suggests a lighter session after short sleep">
@@ -111,8 +111,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <h2>On day one, Croton does three things.</h2>
   <div class="three">
     <div><h3>Coaches you</h3><p>Milo reads your training, sleep, food and recovery, and says what matters today in one line. He suggests. You decide. Tap the rod to see his reasoning.</p></div>
-    <div><h3>Logs what you need</h3><p>Sessions, sets and PRs. Food and macros. Sleep and HRV from Apple Health. Weight, energy, symptoms and supplements. One app, no second tab.</p></div>
-    <div><h3>Connects you</h3><p>Strength and Hyrox coaches, physique dietitians and doctors matched to how you train and eat. You choose what they see, and you can take it back anytime.</p></div>
+    <div><h3>Logs what you need</h3><p>Sessions, sets and PRs. Food and macros. Sleep and HRV from WHOOP or Apple Health. Weight, energy, symptoms and supplements. One app, no second tab.</p></div>
+    <div><h3>Connects you</h3><p>Share your training with your coach. You see exactly what they'll see before you say yes, and you can take it back anytime. Dietitians and doctors join after launch.</p></div>
   </div>
   <p class="not">Not yet: Croton doesn't read bloodwork or diagnose. You can upload results and share them with your doctor. Milo is a coach, not a clinician.</p>
 </div></section>
@@ -121,10 +121,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
     <h2>For coaches, dietitians and doctors.</h2>
     <ul>
-      <li>See your clients' training, food, sleep and supplements between sessions, with their consent.</li>
-      <li>Get matched with clients who share your philosophy.</li>
+      <li>Invite your clients with a link, and see their training, food, sleep and supplements between sessions, with their consent.</li>
       <li>Send recommendations; Milo helps clients follow through.</li>
-      <li>Gym-based? Your listing shows what membership a client needs.</li>
+      <li>After launch: get matched with clients who share your philosophy, and a listing that shows what gym membership a client needs.</li>
     </ul>
     <p class="fine" style="margin-top:16px">We're choosing a small group of founding specialists: free listing for six months in return for feedback.</p>
   </div>
@@ -146,12 +145,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <footer class="band"><div class="wrap">
   <span>Croton · Connect · Endure · Become</span>
-  <span>We never sell or share your email.</span>
+  <span>We never sell or share your email. <a href="/privacy/">Privacy</a> · <a href="mailto:thecrotonapp@gmail.com">Contact</a></span>
 </div></footer>
 
 <script>
 {
-  // Paste the form service's endpoint here once it exists (e.g. https://formspree.io/f/xxxxxxx).
+  // Formspree form that collects both sign-up forms.
   const ENDPOINT = 'https://formspree.io/f/xrpqwodv';
   const valid = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
   for (const form of document.querySelectorAll('form')) {
