@@ -28,9 +28,10 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 20px}
 <main>
 <a class="mark" href="/">CROTON</a>
 <h1>Privacy</h1>
-<p class="small">Last updated December 23, 2026</p>
+<p class="small">Last updated December 31, 2026</p>
 
 <p class="lede">Your health data is yours. By default nothing leaves you. Croton never sells your data, shows no ads, and shares nothing with anyone unless you clearly say yes.</p>
+<p>Croton is run by Colin Andrew Dillow.</p>
 
 <div class="never">
 <h2>What Croton will never do</h2>
@@ -48,6 +49,9 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 20px}
 <li><strong>Your account:</strong> your email address and a password, used to sign you in. Your password is stored only as a secure hash, never in readable form. If you forget it, we can email you a one-time code instead.</li>
 <li><strong>Your profile:</strong> your first name, your units and body weight, and a city if you choose to type one (so “Near you” works). Croton never reads your phone’s location.</li>
 <li><strong>What you tell Croton:</strong> your why, your three long-term goals (your Trias), workouts and sets you log, food you log, sleep you enter by hand, where and how you feel things in your body log, your supplements and the reorders you note, and anything you type to Milo.</li>
+<li><strong>Body composition results</strong>, such as InBody readings, if you add them.</li>
+<li><strong>Your own max heart rate</strong>, if you enter it. It’s kept on your phone.</li>
+<li><strong>The goals you set in Goals mode</strong>, and any results you type for them, such as a mile time.</li>
 <li><strong>Messages</strong> you send a coach or specialist, and theirs to you. They’re stored so the two of you can read them. Milo never reads them.</li>
 <li><strong>Reviews</strong> you leave a specialist: your stars and words, shown on their page with your first initial only.</li>
 <li><strong>Specialists you save</strong>, and feedback you send Croton.</li>
@@ -56,8 +60,10 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 20px}
   <li><strong>WHOOP</strong>, if you connect it: recovery, heart rate variability, resting heart rate, blood oxygen, skin temperature, sleep, strain, calories and workouts, including heart rate zones. Croton asks WHOOP only for what it uses.</li>
   <li><strong>Apple Health</strong>, if you set up the Croton Shortcut on your iPhone: the daily numbers that Shortcut sends (heart rate variability, resting heart rate, sleep, steps, active energy and VO₂ max).</li>
   <li><strong>Fitbit</strong>, if you connect it through Google: sleep, heart rate, heart rate variability, steps and workouts, the same kinds of numbers as above.</li>
-  </ul></li>
+  </ul>
+  <p>Once you connect WHOOP or Fitbit, Croton reads new numbers from it about every 30 minutes, even when the app is closed, until you disconnect. If the link stops working, Croton tries again every 6 hours for up to a week.</p></li>
 <li><strong>A profile photo</strong>, if you add one. It's stored privately and shown only to you through links that expire.</li>
+<li><strong>If you apply to coach:</strong> the name, credential, focus, how and where you coach, and the note you send.</li>
 <li><strong>If you’re a coach or specialist:</strong> your page is public, because its job is to be found. Your name, photos, line, about, city, requirements, sample week, rating and reply time can be seen by anyone. Photos you add to your page are stored in a public folder. Your clients’ data never appears on it.</li>
 </ul>
 <p>We don't collect your location, contacts or anything from your phone that you didn't choose to send.</p>
@@ -66,6 +72,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 20px}
 <ul>
 <li>To show you your own numbers, your training and your progress.</li>
 <li>To let Milo, Croton's coach, answer your questions and write your daily line. Milo coaches; he never diagnoses, and he doesn't interpret bloodwork.</li>
+<li>Your health and the Oracle work out your Prime, 0 to 100, from the last six months of your own numbers in Croton: hours asleep and how even your sleep is, daily load (strain), steps, resting heart rate, HRV, VO₂ max, breathing rate and blood oxygen while asleep, body fat, and muscle for your height. If your watch doesn’t send a daily load, time in your heart-rate zones during workouts is used instead. Each one is compared with published research on health. Your badge comes from your Prime, and once you earn a badge you keep it. These are estimates, not medical tests.</li>
 <li>To show you specialists who fit your goals and the city you typed. The order is worked out from fit, place, a complete page and quick replies, plus a fair daily turn. Nobody pays to rank.</li>
 <li>To keep the service running and secure, and to understand Milo's running costs per person (not to profile you).</li>
 </ul>
@@ -74,9 +81,11 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 20px}
 <p>A few companies process data for us, only to run the service, under their own security and privacy commitments:</p>
 <ul>
 <li><strong>Supabase</strong> stores your account and data, and runs Croton's servers.</li>
-<li><strong>Anthropic</strong> provides the AI behind Milo. When you ask Milo something, or he writes your daily line, the relevant numbers are sent to Anthropic to produce the answer.</li>
+<li><strong>Anthropic</strong> provides the AI behind Milo. When you ask Milo something, or he writes your daily line, the relevant numbers are sent to Anthropic to produce the answer. Photos of food, supplement and body composition labels or results, workout screenshots, and plans you give Milo to read are sent too. Croton saves what Milo reads from them, not the pictures or files. When a coach asks Milo for a draft, what the coach writes or attaches is sent, along with the coach’s own training numbers; nothing is pulled from a client’s account.</li>
 <li><strong>Resend</strong> sends your sign-in emails.</li>
 <li><strong>GitHub Pages</strong> hosts the website and app pages.</li>
+<li><strong>Google Fonts</strong> supplies the lettering on the website (not in the app). Your browser asks Google for it, so Google sees your IP address and browser type.</li>
+<li><strong>Formspree</strong> receives what you type into the forms on crotonapp.com, such as your name, email and what you do, and passes it to us.</li>
 <li><strong>WHOOP</strong>, <strong>Apple</strong> and <strong>Google (Fitbit)</strong> are sources you choose to connect. They send data to Croton; Croton doesn't send your Croton data to them.</li>
 <li><strong>Open Food Facts</strong> and the <strong>NIH Office of Dietary Supplements</strong> are public databases. When you search for a food or a supplement label, your search words go to them straight from your device. Nothing else about you does.</li>
 </ul>
@@ -84,12 +93,27 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 20px}
 <h2>Sharing with a coach or specialist</h2>
 <p>You start every connection: by tapping Connect on their page, or by saying yes to their invite. You choose what they can see, kind by kind (training, body, sleep, food, supplements), and nothing is switched on until you choose. They can only look, never change anything of yours. Every look is logged, and you can see each one under Your coach. Change what they see, or stop sharing, any time; it works immediately.</p>
 <p>A coach can send you a program, or a change to the program you’re on. Nothing changes for you until you say yes. You can message a specialist before connecting to ask about pricing; they can only reply to a conversation you started. After you stop sharing, your messages stay readable to both of you, and your program stays yours.</p>
+<p>You can share with more than one coach. Each coach sees only what you chose for them, and only their own looks are logged. You can pause or stop each coach on their own, and stopping one doesn’t change what another sees. A program a coach sends stays with that coach. While sharing with a coach is paused, they see nothing you share. Your choices stay set, and messages and programs already sent stay where they are.</p>
+<p>If you haven’t added your first name, a coach you share with can give you a name in Croton so they know who you are. Until then they see the email they invited you with. Only that coach sees the name, your own name replaces it as soon as you add one, and it’s deleted if either of you deletes your account.</p>
+<p>Only you see your Prime. Your badge stays private unless you choose to show it. If you’re a client, you can show it to the coaches you share with. If you’re a coach, you can show it on your public page, where anyone on Croton can see it. Others see only the badge, its name and a short explanation, never your score or any health number. You can turn it off at any time.</p>
+<p>When you share a workout as an image, it goes only where you send it from your phone.</p>
 <p>Stopping can't erase what a specialist already saw or must keep in their own records, and the sharing screen tells you that up front.</p>
+
+<h2>What Croton’s owner can see</h2>
+<p>Croton’s owner can see a list of accounts, with each one’s name, email, join date, last active date, whether the email is confirmed, whether a watch is connected and whether it’s a coach. That list never shows your health, food, training or messages.</p>
+
+<h2>How long we keep it</h2>
+<ul>
+<li><strong>Your data</strong> stays until you delete it or delete your account. Deleting your account removes it, and your photos, from Croton’s storage right away.</li>
+<li><strong>Backups:</strong> Croton doesn’t keep backup copies of its database at the moment, so deleted data can’t be brought back. If that changes, we’ll say so here, with how long they’re kept.</li>
+<li><strong>What Milo is sent:</strong> Anthropic says it deletes it within 30 days, unless it must keep it longer by law or to deal with misuse.</li>
+<li><strong>Website forms:</strong> what you send stays in Formspree and our email until we delete it. Ask us and we will.</li>
+</ul>
 
 <h2>Your choices</h2>
 <ul>
 <li><strong>Disconnect a device</strong> anytime in Settings → Connections. Disconnecting WHOOP revokes Croton's access at WHOOP and deletes the connection right away. Disconnecting Apple Health turns your Shortcut's key off.</li>
-<li><strong>See or delete your data:</strong> in Settings, Download my data gives you a copy of everything (your messages included), and Delete my account removes your account and everything in it, messages included. You can also email us for either.</li>
+<li><strong>See or delete your data:</strong> in Settings, Download my data gives you a copy of everything (your messages included), and Delete my account removes your account and everything in it, messages and photos included. You can also email us for either.</li>
 <li><strong>Leaving Croton:</strong> anything that would send your data out of Croton to another service needs two confirmations and a plain warning first.</li>
 </ul>
 
